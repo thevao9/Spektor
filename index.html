@@ -1,616 +1,2306 @@
-<!doctype html>
-<html lang="uk" dir="ltr">
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family</title>
-<!-- ПОКА САЙТ НЕ ГОТОВ: закрыт от поисковиков. Когда решите сделать его публичным — удалите следующую строку. -->
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#05050c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600&family=Manrope:wght@300;400;600&family=Unbounded:wght@300;400;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --a-rgb:139,92,246; --b-rgb:255,138,61; --c-rgb:59,130,246;   /* меняются скриптом: фиолетовый / оранжевый / синий */
-  --a:rgb(var(--a-rgb)); --b:rgb(var(--b-rgb)); --c:rgb(var(--c-rgb));
-  --bg:#05050c; --fg:#ecedf7; --mut:#9096ad; --line:rgba(255,255,255,.1); --glass:rgba(255,255,255,.045);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--fg);font-family:'Manrope','Heebo',system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:
-   radial-gradient(60% 45% at 12% 8%,rgba(var(--a-rgb),.24),transparent 70%),
-   radial-gradient(50% 40% at 92% 28%,rgba(var(--b-rgb),.15),transparent 70%),
-   radial-gradient(70% 50% at 50% 105%,rgba(var(--c-rgb),.22),transparent 70%)}
-h1,h2,h3{font-family:'Unbounded','Heebo',sans-serif;font-weight:400;line-height:1.15}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit}
-#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.wrap{max-width:1100px;margin-inline:auto;padding-inline:22px}
-.grad{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Космос Рода · Викович — Спектор</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cormorant Garamond for poetic cosmic titles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-/* header */
-header{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(16px);background:linear-gradient(#05050cd9,#05050c00)}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded','Heebo',sans-serif;font-size:13px;text-decoration:none;letter-spacing:.04em;white-space:nowrap}
-.logo i{width:20px;height:20px;border-radius:50%;background:#000;box-shadow:0 0 0 2px var(--b),0 0 14px var(--b),0 0 24px var(--a)}
-nav{display:flex;gap:20px;font-size:13px;color:var(--mut)}
-nav a{text-decoration:none;transition:color .2s}nav a:hover{color:var(--fg)}
-.tools{display:flex;gap:12px;align-items:center}
-.th{display:flex;gap:7px}
-.th button{width:18px;height:18px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);transition:transform .2s}
-.th button:hover{transform:scale(1.2)}.th button.on{border-color:#fff}
-.langs{display:flex;gap:4px}
-.langs button{font-size:12px;padding:5px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);transition:.2s}
-.langs button.on,.langs button:hover{color:#fff;background:var(--a);border-color:var(--a)}
-.burger{display:none;width:36px;height:36px;font-size:20px}
-@media(max-width:980px){
-  .burger{display:block}
-  nav{position:absolute;inset:64px 0 auto 0;flex-direction:column;gap:0;background:#05050cf5;padding:8px 22px 18px;display:none;border-bottom:1px solid var(--line)}
-  nav.open{display:flex}nav a{padding:12px 0;font-size:15px}
-}
-@media(max-width:600px){.logo span{display:none}}
-
-/* hero */
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:110px 22px 70px}
-.bh{position:absolute;top:50%;left:50%;width:min(120vw,780px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
-.bh>*{position:absolute;border-radius:50%}
-.halo{inset:17%;background:radial-gradient(circle,transparent 56%,#fff 59%,var(--b) 62%,rgba(var(--a-rgb),.4) 72%,transparent 80%);filter:blur(3px)}
-.core{inset:31%;background:#000;box-shadow:0 0 60px 10px rgba(var(--a-rgb),.4),0 0 120px 20px rgba(var(--b-rgb),.18),inset 0 0 40px #000}
-.disk{inset:2%;background:conic-gradient(from 0deg,#fff,var(--b),var(--a),var(--c),var(--a),var(--b),#fff);
-  -webkit-mask:radial-gradient(circle,transparent 30%,#000 34%,#000 58%,transparent 70%);mask:radial-gradient(circle,transparent 30%,#000 34%,#000 58%,transparent 70%);
-  transform:rotateX(76deg);animation:spin 26s linear infinite;will-change:transform}
-.disk2{inset:2%;background:conic-gradient(from 90deg,transparent,rgba(var(--c-rgb),.65),transparent 40%);
-  -webkit-mask:radial-gradient(circle,transparent 40%,#000 44%,#000 52%,transparent 58%);mask:radial-gradient(circle,transparent 40%,#000 44%,#000 52%,transparent 58%);
-  transform:rotateX(76deg);animation:spin 14s linear infinite reverse;mix-blend-mode:screen;will-change:transform}
-@keyframes spin{to{transform:rotateX(76deg) rotateZ(360deg)}}
-.hero-in{position:relative;z-index:2;max-width:900px}
-.kick{display:inline-block;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#fff;margin-bottom:24px;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);backdrop-filter:blur(8px)}
-.hero h1{font-size:clamp(34px,8vw,84px);font-weight:600;letter-spacing:-.01em;filter:drop-shadow(0 0 28px rgba(0,0,0,.9))}
-.hero p{margin:22px auto 34px;color:#d3d6e6;font-size:clamp(16px,2.2vw,20px);text-shadow:0 0 20px #000}
-.btn{display:inline-block;padding:14px 30px;border-radius:99px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:600;text-decoration:none;font-size:14px;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(var(--a-rgb),.5)}
-.btn.ghost{background:transparent;border:1px solid var(--line);font-weight:400}
-.btn.ghost:hover{border-color:rgba(var(--a-rgb),.7);box-shadow:none}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:64px}
-.stat{padding:16px 8px;border-top:1px solid var(--line)}
-.stat b{display:block;font-family:'Unbounded','Heebo',sans-serif;font-weight:300;font-size:clamp(26px,5vw,44px)}
-.stat span{font-size:12px;color:var(--mut)}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
-
-/* sections */
-section{padding-block:96px;position:relative}
-.sec-h{margin-bottom:44px}
-.sec-h small{display:block;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--c);margin-bottom:12px}
-.sec-h h2{font-size:clamp(28px,5vw,48px)}
-.lead{max-width:760px;font-size:clamp(17px,2.2vw,21px);color:#d0d3e4}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(8px)}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
-.rv.in{opacity:1;transform:none}
-/* спокойные разделы про память: без градиентов и ярких акцентов */
-.quiet{background:rgba(255,255,255,.02);border-block:1px solid var(--line)}
-.quiet .sec-h small{color:var(--mut)}
-.quiet .btn{background:rgba(255,255,255,.08);border:1px solid var(--line);font-weight:400}
-.quiet .btn:hover{box-shadow:none;border-color:rgba(255,255,255,.4)}
-
-/* stories */
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.story{padding:26px}
-.story i{font-style:normal;font-family:'Unbounded','Heebo',sans-serif;font-size:28px;font-weight:300}
-.story h3{font-size:18px;margin:10px 0 10px}
-.story p{color:#c9cce0;font-size:15px}
-
-/* timeline */
-.tl{border-inline-start:1px solid var(--line);margin-inline-start:6px;padding-inline-start:30px;display:grid;gap:34px}
-.ev{position:relative}
-.ev::before{content:"";position:absolute;inset-inline-start:-37px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--b);box-shadow:0 0 0 5px rgba(var(--b-rgb),.18),0 0 18px var(--a)}
-.ev b{font-family:'Unbounded','Heebo',sans-serif;font-weight:300;font-size:clamp(24px,4vw,36px)}
-.ev p{color:#cdd0e2;max-width:640px}
-
-/* tree */
-.treebox{overflow-x:auto;padding:10px 0 20px}
-.treebox svg{display:block;margin-inline:auto;min-width:720px;width:100%;height:auto}
-.treehint{color:var(--mut);font-size:13px;margin-bottom:14px}
-.edge{fill:none;stroke:url(#eg);stroke-width:1.4;opacity:.6}
-.sp{stroke:var(--b);stroke-width:1;stroke-dasharray:3 5;opacity:.7}
-.node{cursor:pointer;outline:none}
-.node .halo2{fill:rgba(var(--a-rgb),.2);transition:.3s;animation:tw 4s ease-in-out infinite}
-.node .dot{fill:#fff;filter:drop-shadow(0 0 6px var(--b))}
-.node:hover .halo2,.node:focus-visible .halo2{fill:rgba(var(--b-rgb),.45);r:30px}
-.node .nm{fill:#ecedf7;font-size:15px;font-family:'Manrope','Heebo',sans-serif;font-weight:400}
-.node .yr{fill:#9096ad;font-size:12px}
-@keyframes tw{50%{opacity:.45}}
-.treenote{color:var(--mut);font-size:13px;margin-top:12px}
-
-/* people */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{padding:22px;text-align:start;transition:transform .25s,border-color .25s;display:block;width:100%}
-.card:hover{transform:translateY(-4px);border-color:rgba(var(--a-rgb),.65)}
-.av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;font-family:'Unbounded','Heebo',sans-serif;font-size:22px;color:#fff;background:conic-gradient(var(--a),var(--b),var(--c),var(--a));overflow:hidden}
-.av img{width:100%;height:100%;object-fit:cover}
-.card h3{font-size:16px;margin-bottom:4px}
-.card span{color:var(--mut);font-size:13px}
-
-/* interviews */
-.ivgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
-.iv{overflow:hidden}
-.vid{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#12142a,#1c1226) center/cover;display:grid;place-items:center;cursor:pointer}
-.vid .pl{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;color:#111;font-size:22px;padding-inline-start:4px;transition:transform .2s}
-.vid:hover .pl{transform:scale(1.08)}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid .hint{position:absolute;inset-block-end:12px;inset-inline:16px;font-size:12px;color:var(--mut)}
-.ivb{padding:22px 24px 26px}
-.ivb h3{font-size:19px}
-.ivb .meta{color:var(--mut);font-size:13px;margin:4px 0 14px}
-.ivb ul{padding-inline-start:18px;color:#cdd0e2;font-size:14px;margin-bottom:18px}
-.ivb li{margin-bottom:4px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.row .btn{padding:10px 20px;font-size:13px}
-
-/* archive */
-.arbox{padding:30px;max-width:900px}
-.arbox p{color:#d0d3e4;margin-bottom:14px}
-.facts{font-family:'Unbounded','Heebo',sans-serif;font-weight:300;font-size:clamp(16px,2.4vw,22px);line-height:1.5;margin:6px 0 4px!important}
-.src{font-size:12px;color:var(--mut)!important}
-.arbox h3{font-size:16px;margin:22px 0 10px}
-.arbox ol{padding-inline-start:20px;color:#cdd0e2;margin-bottom:20px}
-.arbox li{margin-bottom:6px}
-
-/* names + sources */
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:400}
-td:first-child{white-space:nowrap;font-weight:400}
-.tbl{overflow-x:auto;padding:6px 8px}
-.srcl{list-style:none;display:grid;gap:10px}
-.srcl li{padding:14px 18px;color:#cdd0e2;font-size:14px}
-.srcl a{text-decoration:underline;text-decoration-color:rgba(var(--b-rgb),.7);text-underline-offset:3px}
-
-/* contact + footer */
-.contact{text-align:center}
-.contact p{color:#d0d3e4;max-width:560px;margin:0 auto 28px}
-.contact .pv{color:var(--mut);font-size:13px;margin:26px auto 0}
-footer{padding:40px 22px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
-
-/* modal */
-#modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(3,3,9,.82);backdrop-filter:blur(10px);padding:18px}
-#modal.open{display:grid}
-.mbox{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;padding:34px;background:#0b0b18;border:1px solid var(--line);border-radius:24px;box-shadow:0 0 90px rgba(var(--a-rgb),.25);animation:pop .3s ease}
-@keyframes pop{from{opacity:0;transform:scale(.94)}}
-.mbox h3{font-size:26px;margin-bottom:4px}
-.mx{position:absolute;inset-block-start:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:18px}
-.mrow{margin-top:16px;color:#cdd0e2}
-.mrow small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:6px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;transition:.2s}
-.chip:hover{border-color:var(--b);color:var(--b)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<canvas id="stars"></canvas>
-
-<header>
-  <div class="wrap hbar">
-    <a class="logo" href="#top"><i></i><span id="logoName"></span></a>
-    <nav id="nav">
-      <a href="#stories" data-i="n_stories"></a>
-      <a href="#timeline" data-i="n_timeline"></a>
-      <a href="#tree" data-i="n_tree"></a>
-      <a href="#interviews" data-i="n_interviews"></a>
-      <a href="#archive" data-i="n_archive"></a>
-      <a href="#contact" data-i="n_contact"></a>
-    </nav>
-    <div class="tools">
-      <div class="th" id="th"></div>
-      <div class="langs" id="langs"></div>
-      <button class="burger" id="burger" aria-label="menu">☰</button>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-  <div class="hero">
-    <div class="bh" aria-hidden="true"><div class="halo"></div><div class="core"></div><div class="disk"></div><div class="disk2"></div></div>
-    <div class="hero-in">
-      <div class="kick" data-i="kicker"></div>
-      <h1 class="grad" id="heroName"></h1>
-      <p data-i="tagline"></p>
-      <a class="btn" href="#intro" data-i="cta"></a>
-      <div class="stats" id="stats"></div>
-    </div>
-  </div>
-
-  <section id="intro"><div class="wrap rv">
-    <div class="sec-h"><small>◎</small><h2 class="grad" data-i="intro_h"></h2></div>
-    <p class="lead" data-i="intro_t"></p>
-  </div></section>
-
-  <section id="stories"><div class="wrap">
-    <div class="sec-h rv"><small>✦</small><h2 class="grad" data-i="n_stories"></h2></div>
-    <div class="sgrid" id="sgrid"></div>
-  </div></section>
-
-  <section id="timeline"><div class="wrap">
-    <div class="sec-h rv"><small>∞</small><h2 class="grad" data-i="n_timeline"></h2></div>
-    <div class="tl" id="tl"></div>
-  </div></section>
-
-  <section id="tree"><div class="wrap">
-    <div class="sec-h rv"><small>✧</small><h2 class="grad" data-i="tree_h"></h2></div>
-    <p class="treehint" data-i="tree_hint"></p>
-    <div class="treebox glass rv" id="treebox"></div>
-    <p class="treenote" data-i="tree_note"></p>
-  </div></section>
-
-  <section id="people"><div class="wrap">
-    <div class="sec-h rv"><small>◉</small><h2 class="grad" data-i="people_h"></h2></div>
-    <div class="grid" id="pgrid"></div>
-  </div></section>
-
-  <section id="interviews" class="quiet"><div class="wrap">
-    <div class="sec-h rv"><small>▶</small><h2 data-i="iv_h"></h2></div>
-    <p class="lead rv" style="margin-bottom:34px" data-i="iv_t"></p>
-    <div class="ivgrid" id="ivgrid"></div>
-  </div></section>
-
-  <section id="archive" class="quiet" style="border-top:0"><div class="wrap">
-    <div class="sec-h rv"><small>❖</small><h2 data-i="ar_h"></h2></div>
-    <div class="arbox glass rv" id="arbox"></div>
-  </div></section>
-
-  <section id="names"><div class="wrap">
-    <div class="sec-h rv"><small>Aa</small><h2 class="grad" data-i="names_h"></h2></div>
-    <p class="lead rv" style="margin-bottom:26px;font-size:16px" data-i="names_t"></p>
-    <div class="tbl glass rv"><table><thead><tr><th data-i="th_person"></th><th data-i="th_variants"></th></tr></thead><tbody id="ntb"></tbody></table></div>
-  </div></section>
-
-  <section id="sources" style="padding-top:0"><div class="wrap">
-    <div class="sec-h rv"><small>§</small><h2 class="grad" data-i="src_h"></h2></div>
-    <ul class="srcl" id="srcl"></ul>
-  </div></section>
-
-  <section id="contact" class="contact"><div class="wrap rv">
-    <div class="sec-h"><small>✉</small><h2 class="grad" data-i="contact_h"></h2></div>
-    <p data-i="contact_t"></p>
-    <a class="btn" id="mail" data-i="contact_b"></a>
-    <p class="pv" data-i="privacy"></p>
-  </div></section>
-</main>
-
-<footer data-i="footer"></footer>
-
-<div id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
-
-<script>
-/* ============================================================
-   1. НАСТРОЙКИ — меняйте здесь
-   ============================================================ */
-const L=(uk,ru,en,he)=>({uk,ru,en,he});
-const CONFIG={ email:"your@email.com" };                       // <— ваша почта для связи
-const FAMILY=L("Спектор · Барштейн","Спектор · Барштейн","Spector · Barshtein","ספקטור · ברשטיין");   // <— заголовок сайта
-
-/* ============================================================
-   2. ТЕКСТЫ ИНТЕРФЕЙСА (4 языка)
-   ============================================================ */
-const T={
-uk:{n_stories:"Історії",n_timeline:"Хронологія",n_tree:"Сузір'я роду",n_interviews:"Інтерв'ю",n_archive:"Архів Шоа",n_contact:"Написати",
-  kicker:"Сімейний архів · Лучинець — Шаргород",tagline:"Крізь час і відстані — одна родина.",cta:"Почати подорож",
-  st_gen:"покоління",st_ppl:"людей у сузір'ї",st_yrs:"років історії",st_sto:"історій та інтерв'ю",
-  intro_h:"Звідки ми",intro_t:"Це сайт про родини Спектор, Барштейн і Боднар із подільських містечок Лучинець і Шаргород та про їхніх нащадків. Тут зібрані історії, документи й відеосвідчення тих, хто пройшов через окупацію, гетто та повоєнний голод і зберіг рід. Сайт будується поступово: якщо знаєте більше, напишіть.",
-  tree_h:"Сузір'я нашого роду",tree_hint:"Торкніться зірки, щоб познайомитися з людиною.",tree_note:"Живих родичів тут навмисно не показано.",
-  people_h:"Люди",iv_h:"Відеоінтерв'ю",iv_t:"Двоє братів Барштейнів розповіли свою історію для архіву Фонду Шоа. Це їхній власний голос про Лучинець, гетто й повернення до життя.",
-  iv_watch:"Дивитися",iv_card:"Картка в архіві",iv_hint:"додайте посилання на відео",
-  ar_h:"Архів Фонду Шоа",ar_t1:"Обидва інтерв'ю зберігаються у Візуальному архіві історії (Visual History Archive) інституту USC Shoah Foundation. Фонд, заснований Стівеном Спілбергом, записує свідчення тих, хто пережив Голокост.",
-  ar_facts:"Станом на листопад 2026 року в архіві {n} відеосвідчень {l} мовами з {c} країн.",
-  ar_how_h:"Як знайти записи",ar_how:["Відкрийте vha.usc.edu і введіть ім'я, прізвище або місто (наприклад, Лучинець).","Скористайтеся індексом JewishGen: там є картки з архівними кодами.","Повний перегляд доступний у партнерських установах (їх понад 200 у світі); умови залежать від закладу."],
-  ar_src:"Дані з сайту USC Shoah Foundation, листопад 2026.",
-  names_h:"Імена й варіанти написання",names_t:"У документах і спогадах одна людина часто має кілька імен. Це допоможе знайти нас в архівах.",th_person:"Людина",th_variants:"Варіанти",
-  src_h:"Джерела",contact_h:"Знаєте щось про нашу родину?",contact_t:"Фото, історії, виправлення: будемо вдячні за кожну деталь.",contact_b:"Написати листа",
-  privacy:"Сайт у роботі: дерево може містити неточності. Якщо знайшли себе чи рідних і хочете щось змінити або прибрати, напишіть.",
-  born:"Народження",died:"Смерть",place:"Місце",parents:"Батьки",spouse:"Чоловік / дружина",children:"Діти",close:"Закрити",
-  th_auto:"Авто",th_pur:"Фіолетовий",th_ora:"Помаранчевий",th_blu:"Синій",footer:"Зроблено з любов'ю до родини"},
-ru:{n_stories:"Истории",n_timeline:"Хронология",n_tree:"Созвездие рода",n_interviews:"Интервью",n_archive:"Архив Шоа",n_contact:"Написать",
-  kicker:"Семейный архив · Лучинец — Шаргород",tagline:"Сквозь время и расстояния — одна семья.",cta:"Начать путешествие",
-  st_gen:"поколения",st_ppl:"человек в созвездии",st_yrs:"лет истории",st_sto:"историй и интервью",
-  intro_h:"Откуда мы",intro_t:"Это сайт о семьях Спектор, Барштейн и Боднар из подольских местечек Лучинец и Шаргород и об их потомках. Здесь собраны истории, документы и видеосвидетельства тех, кто пережил оккупацию, гетто и послевоенный голод и сохранил род. Сайт строится постепенно: если знаете больше, напишите.",
-  tree_h:"Созвездие нашего рода",tree_hint:"Нажмите на звезду, чтобы познакомиться с человеком.",tree_note:"Живых родственников здесь намеренно не показано.",
-  people_h:"Люди",iv_h:"Видеоинтервью",iv_t:"Двое братьев Барштейнов рассказали свою историю для архива Фонда Шоа. Это их собственный голос о Лучинце, гетто и возвращении к жизни.",
-  iv_watch:"Смотреть",iv_card:"Карточка в архиве",iv_hint:"добавьте ссылку на видео",
-  ar_h:"Архив Фонда Шоа",ar_t1:"Оба интервью хранятся в Визуальном архиве истории (Visual History Archive) института USC Shoah Foundation. Фонд, основанный Стивеном Спилбергом, записывает свидетельства переживших Холокост.",
-  ar_facts:"По состоянию на ноябрь 2026 года в архиве {n} видеосвидетельств на {l} языках из {c} стран.",
-  ar_how_h:"Как найти записи",ar_how:["Откройте vha.usc.edu и введите имя, фамилию или город (например, Лучинец).","Воспользуйтесь индексом JewishGen: там есть карточки с архивными кодами.","Полный просмотр доступен в партнёрских учреждениях (их более 200 в мире); условия зависят от учреждения."],
-  ar_src:"Данные с сайта USC Shoah Foundation, ноябрь 2026.",
-  names_h:"Имена и варианты написания",names_t:"В документах и воспоминаниях у одного человека часто несколько имён. Это поможет найти нас в архивах.",th_person:"Человек",th_variants:"Варианты",
-  src_h:"Источники",contact_h:"Знаете что-то о нашей семье?",contact_t:"Фото, истории, исправления: будем благодарны за каждую деталь.",contact_b:"Написать письмо",
-  privacy:"Сайт в работе: дерево может содержать неточности. Если нашли здесь себя или родных и хотите что-то изменить или убрать, напишите.",
-  born:"Рождение",died:"Смерть",place:"Место",parents:"Родители",spouse:"Супруг(а)",children:"Дети",close:"Закрыть",
-  th_auto:"Авто",th_pur:"Фиолетовый",th_ora:"Оранжевый",th_blu:"Синий",footer:"Сделано с любовью к семье"},
-en:{n_stories:"Stories",n_timeline:"Timeline",n_tree:"Constellation",n_interviews:"Interviews",n_archive:"Shoah archive",n_contact:"Contact",
-  kicker:"Family archive · Luchinets — Sharhorod",tagline:"Across time and distance — one family.",cta:"Begin the journey",
-  st_gen:"generations",st_ppl:"people in the constellation",st_yrs:"years of history",st_sto:"stories & interviews",
-  intro_h:"Where we come from",intro_t:"This site is about the Spector, Barshtein and Bodnar families from the Podolian towns of Luchinets and Sharhorod, and their descendants. It gathers stories, documents and video testimonies of people who lived through occupation, the ghetto and the postwar famine, and kept the family going. The site grows step by step: if you know more, write to us.",
-  tree_h:"The constellation of our family",tree_hint:"Tap a star to meet the person.",tree_note:"Living relatives are deliberately not shown here.",
-  people_h:"People",iv_h:"Video interviews",iv_t:"Two Barshtein brothers told their story for the Shoah Foundation archive: their own voices on Luchinets, the ghetto and returning to life.",
-  iv_watch:"Watch",iv_card:"Archive record",iv_hint:"add the video link",
-  ar_h:"The Shoah Foundation archive",ar_t1:"Both interviews are held in the Visual History Archive of the USC Shoah Foundation. The Foundation, established by Steven Spielberg, records the testimonies of Holocaust survivors.",
-  ar_facts:"As of November 2026 the archive holds {n} video testimonies in {l} languages from {c} countries.",
-  ar_how_h:"How to find recordings",ar_how:["Open vha.usc.edu and search by name, surname or town (for example, Luchinets).","Use the JewishGen index: it has record cards with archive codes.","Full viewing is available at partner institutions (over 200 worldwide); terms depend on the institution."],
-  ar_src:"Figures from the USC Shoah Foundation website, November 2026.",
-  names_h:"Names and spelling variants",names_t:"In documents and memories one person often has several names. This helps others find us in the archives.",th_person:"Person",th_variants:"Variants",
-  src_h:"Sources",contact_h:"Know something about our family?",contact_t:"Photos, stories, corrections: every detail is welcome.",contact_b:"Send an email",
-  privacy:"Work in progress: the tree may contain inaccuracies. If you found yourself or relatives here and want something changed or removed, write to us.",
-  born:"Born",died:"Died",place:"Place",parents:"Parents",spouse:"Spouse",children:"Children",close:"Close",
-  th_auto:"Auto",th_pur:"Purple",th_ora:"Orange",th_blu:"Blue",footer:"Made with love for the family"},
-he:{n_stories:"סיפורים",n_timeline:"ציר זמן",n_tree:"קבוצת כוכבים",n_interviews:"ראיונות",n_archive:"ארכיון השואה",n_contact:"צור קשר",
-  kicker:"ארכיון משפחתי · לוצ'ינץ — שרגרוד",tagline:"דרך זמן ומרחק — משפחה אחת.",cta:"להתחיל במסע",
-  st_gen:"דורות",st_ppl:"אנשים בקבוצת הכוכבים",st_yrs:"שנות היסטוריה",st_sto:"סיפורים וראיונות",
-  intro_h:"מאיפה באנו",intro_t:"אתר זה עוסק במשפחות ספקטור, ברשטיין ובודנר מעיירות פודוליה לוצ'ינץ ושרגרוד, ובצאצאיהן. כאן נאספים סיפורים, מסמכים ועדויות וידאו של מי שעברו כיבוש, גטו ורעב שאחרי המלחמה, ושמרו על המשפחה. האתר נבנה בהדרגה: אם אתם יודעים עוד, כתבו לנו.",
-  tree_h:"קבוצת הכוכבים של משפחתנו",tree_hint:"הקישו על כוכב כדי להכיר את האדם.",tree_note:"קרובים חיים אינם מוצגים כאן בכוונה.",
-  people_h:"אנשים",iv_h:"ראיונות וידאו",iv_t:"שני האחים ברשטיין סיפרו את סיפורם עבור ארכיון קרן שואה. זהו קולם שלהם על לוצ'ינץ, הגטו והחזרה לחיים.",
-  iv_watch:"לצפייה",iv_card:"כרטיס בארכיון",iv_hint:"הוסיפו קישור לסרטון",
-  ar_h:"ארכיון קרן שואה",ar_t1:"שני הראיונות שמורים בארכיון ההיסטוריה החזותית (Visual History Archive) של מכון USC Shoah Foundation. הקרן, שהוקמה על ידי סטיבן שפילברג, מתעדת עדויות של מי ששרדו את השואה.",
-  ar_facts:"נכון לנובמבר 2026 הארכיון מכיל {n} עדויות וידאו ב-{l} שפות, מ-{c} מדינות.",
-  ar_how_h:"איך מוצאים הקלטות",ar_how:["היכנסו ל-vha.usc.edu והקלידו שם, שם משפחה או עיר (למשל לוצ'ינץ).","השתמשו באינדקס של JewishGen: יש שם כרטיסים עם קודי ארכיון.","אפשר לצפות בהקלטות באחד ממוסדות השותפים (יותר מ-200 בעולם); התנאים תלויים במוסד."],
-  ar_src:"הנתונים מאתר USC Shoah Foundation, נובמבר 2026.",
-  names_h:"שמות וצורות כתיבה",names_t:"במסמכים ובזיכרונות לאדם אחד יש לעיתים כמה שמות. זה יעזור למצוא אותנו בארכיונים.",th_person:"אדם",th_variants:"וריאנטים",
-  src_h:"מקורות",contact_h:"יודעים משהו על משפחתנו?",contact_t:"תמונות, סיפורים, תיקונים: כל פרט יתקבל בברכה.",contact_b:"שליחת מייל",
-  privacy:"האתר בעבודה: ייתכנו אי־דיוקים בעץ. אם מצאתם את עצמכם או קרובים ורוצים לשנות או להסיר, כתבו לנו.",
-  born:"לידה",died:"פטירה",place:"מקום",parents:"הורים",spouse:"בן/בת זוג",children:"ילדים",close:"סגירה",
-  th_auto:"אוטומטי",th_pur:"סגול",th_ora:"כתום",th_blu:"כחול",footer:"נעשה באהבה למשפחה"}
-};
-
-/* ============================================================
-   3. ЛЮДИ — только умершие и исторические. ЖИВЫХ не добавляем без их согласия.
-   gen: поколение (0 — старшее). parents: id родителей. spouse: id супруга(и).
-   Чтобы добавить человека: скопируйте строку, дайте новый id, впишите имя на 4 языках.
-   photo: "photos/имя.jpg" (необязательно).
-   ============================================================ */
-const NO_BIO=L("Історія цієї людини ще збирається.","История этого человека ещё собирается.","This person's story is still being gathered.","הסיפור של אדם זה עדיין נאסף.");
-const LUCH=L("Лучинець","Лучинец","Luchinets","לוצ'ינץ"), SHAR=L("Шаргород","Шаргород","Sharhorod","שרגרוד");
-const PEOPLE=[
- {id:"e1",gen:0,name:L("Євсей Спектор","Евсей Спектор","Evsei Spector","אבסיי ספקטור"),born:1871,died:1947,place:LUCH,parents:[],spouse:"e2",
-  bio:L("Народився в Лучинці. З 1930 року очолював єврейський колгосп. Помер під час повоєнного голоду 1947 року.","Родился в Лучинце. С 1930 года возглавлял еврейский колхоз. Умер во время послевоенного голода 1947 года.","Born in Luchinets. From 1930 he headed the Jewish kolkhoz. He died in the postwar famine of 1947.","נולד בלוצ'ינץ. משנת 1930 עמד בראש הקולחוז היהודי. מת ברעב שאחרי המלחמה ב-1947.")},
- {id:"e2",gen:0,name:L("Малка Спектор","Малка Спектор","Malka Spector","מלכה ספקטור"),born:1875,died:1952,place:SHAR,parents:[],spouse:"e1",
-  bio:L("Уродженка Шаргорода, в архівних індексах згадується також як Калихман. Пережила чоловіка та голод 1947 року.","Уроженка Шаргорода, в архивных индексах упоминается также как Калихман. Пережила мужа и голод 1947 года.","Born in Sharhorod; archive indexes also list her as Kalikhman. She outlived her husband and survived the famine of 1947.","נולדה בשרגרוד; באינדקסים של הארכיון היא מופיעה גם כקליכמן. שרדה את בעלה ואת רעב 1947.")},
- {id:"f1",gen:1,name:L("Фрейда Спектор","Фрейда Спектор","Freida Spector","פריידה ספקטור"),parents:["e1","e2"],
-  bio:L("Найстарша з п'ятьох дітей, жила в Шаргороді.","Старшая из пятерых детей, жила в Шаргороде.","The eldest of the five children, lived in Sharhorod.","הבכורה מבין חמשת הילדים, חיה בשרגרוד.")},
- {id:"o1",gen:1,name:L("Ойвід Спектор","Ойвид Спектор","Oivid Spector","אויביד ספקטור"),parents:["e1","e2"],bio:NO_BIO},
- {id:"a1",gen:1,name:L("Айзик Спектор","Айзик Спектор","Aizik Spector","אייזיק ספקטור"),parents:["e1","e2"],
-  bio:L("Після війни жив у Москві.","После войны жил в Москве.","Lived in Moscow after the war.","אחרי המלחמה חי במוסקבה.")},
- {id:"fr",gen:1,name:L("Фроїм Барштейн","Фроим Барштейн","Froim Barshtein","פרוים ברשטיין"),born:1902,died:1941,place:LUCH,parents:[],spouse:"mi",
-  bio:L("Уродженець Лучинця. Червоноармієць: призваний у червні 1941 року, зник безвісти в серпні того ж року.","Уроженец Лучинца. Красноармеец: призван в июне 1941 года, пропал без вести в августе того же года.","Born in Luchinets. A Red Army soldier: drafted in June 1941, missing since August that year.","נולד בלוצ'ינץ. חייל בצבא האדום: גויס ביוני 1941 ונעלם באוגוסט אותה שנה.")},
- {id:"mi",gen:1,name:L("Мінця Спектор-Барштейн","Минця Спектор-Барштейн","Mintsya Spector-Barshtein","מינציה ספקטור-ברשטיין"),born:"1906/07",died:1977,parents:["e1","e2"],spouse:"fr",
-  bio:L("Друга з п'ятьох дітей Спектор. Пережила гетто Лучинця, тиф і втрату чоловіка, виростила трьох синів.","Вторая из пятерых детей Спектор. Пережила лучинецкое гетто, тиф и потерю мужа, вырастила трёх сыновей.","Second of the five Spector children. She survived the Luchinets ghetto, typhus and the loss of her husband, and raised three sons.","השנייה מבין חמשת ילדי ספקטור. שרדה את גטו לוצ'ינץ, טיפוס ואובדן בעלה, וגידלה שלושה בנים.")},
- {id:"kl",gen:1,name:L("Клара Спектор-Боднар","Клара Спектор-Боднар","Clara Spector-Bodnar","קלרה ספקטור-בודנר"),born:"1915/16",died:1971,parents:["e1","e2"],spouse:"iv",
-  bio:L("Наймолодша з п'ятьох дітей Спектор, у родині її звали Хайка. Вчителювала в Громівці, останні роки жила у Володіївцях.","Младшая из пятерых детей Спектор, в семье её звали Хайка. Преподавала в Громовке, последние годы жила в Володиевцах.","The youngest of the five Spector children, known in the family as Khaika. She taught in Gromovka and spent her last years in Volodiivtsi.","הצעירה מבין חמשת ילדי ספקטור, בבית קראו לה חיקה. לימדה בגרומובקה וחיה את שנותיה האחרונות בוולודייבצי.")},
- {id:"iv",gen:1,name:L("Іван Боднар","Иван Боднар","Ivan Bodnar","איוון בודנר"),born:1918,parents:[],spouse:"kl",
-  bio:L("Вчитель початкової школи в Громівці, чоловік Клари. Похований у Володіївцях.","Учитель начальной школы в Громовке, муж Клары. Похоронен в Володиевцах.","A primary-school teacher in Gromovka, Clara's husband. Buried in Volodiivtsi.","מורה בבית ספר יסודי בגרומובקה, בעלה של קלרה. נקבר בוולודייבצי.")},
- {id:"m1",gen:2,name:L("Михайло Барштейн","Михаил Барштейн","Mikhail Barshtein","מיכאל ברשטיין"),born:1927,died:2012,parents:["fr","mi"],
-  bio:L("Старший із братів. Ветеринарний лікар, жив у Молдові, 1995 року виїхав до Ізраїлю. 1998 року розповів свою історію для архіву Фонду Шоа.","Старший из братьев. Ветеринарный врач, жил в Молдавии, в 1995 году переехал в Израиль. В 1998 году рассказал свою историю для архива Фонда Шоа.","The eldest brother. A veterinarian who lived in Moldova and moved to Israel in 1995. In 1998 he told his story for the Shoah Foundation archive.","האח הבכור. וטרינר שחי במולדובה ועלה לישראל ב-1995. ב-1998 סיפר את סיפורו עבור ארכיון קרן שואה.")},
- {id:"v1",gen:2,name:L("Володимир Барштейн","Владимир Барштейн","Vladimir Barshtein","ולדימיר ברשטיין"),born:1935,died:1998,parents:["fr","mi"],
-  bio:L("Народився 1935 року в Лучинці, гетто пережив дитиною. Жив у Молдові. 1997 року розповів свою історію для архіву Фонду Шоа.","Родился в 1935 году в Лучинце, гетто пережил ребёнком. Жил в Молдавии. В 1997 году рассказал свою историю для архива Фонда Шоа.","Born in Luchinets in 1935, he survived the ghetto as a child. He lived in Moldova. In 1997 he told his story for the Shoah Foundation archive.","נולד בלוצ'ינץ ב-1935, שרד את הגטו כילד. חי במולדובה. ב-1997 סיפר את סיפורו עבור ארכיון קרן שואה.")},
- {id:"s1",gen:2,name:L("Семен Барштейн","Семён Барштейн","Semyon Barshtein","סמיון ברשטיין"),born:1941,died:1989,parents:["fr","mi"],
-  bio:L("Наймолодший із трьох братів, народився 1941 року.","Младший из трёх братьев, родился в 1941 году.","The youngest of the three brothers, born in 1941.","הצעיר מבין שלושת האחים, נולד ב-1941.")}
- /* ЖИВЫЕ — добавляйте только с согласия человека (имя + роль, без дат и адресов). */
-];
-
-const STORIES=[
- {t:L("Єврейський колгосп у Лучинці","Еврейский колхоз в Лучинце","A Jewish kolkhoz in Luchinets","קולחוז יהודי בלוצ'ינץ"),
-  x:L("З 1930 року Євсей Спектор очолював у Лучинці єврейський колгосп «Арбетерг Айншафт» («Праця об'єднання»), який об'єднував єврейські родини містечка до початку війни.","С 1930 года Евсей Спектор возглавлял в Лучинце еврейский колхоз «Арбетерг Айншафт» («Труд объединения»), объединявший еврейские семьи местечка до начала войны.","From 1930 Evsei Spector headed the Jewish kolkhoz Arbeterg Einshaft (\"Labor of Unity\") in Luchinets, which brought the town's Jewish families together until the war began.","משנת 1930 עמד אבסיי ספקטור בראש הקולחוז היהודי «ארבטרג איינשפט» («עבודת האיחוד») בלוצ'ינץ, שאיחד את המשפחות היהודיות בעיירה עד תחילת המלחמה.")},
- {t:L("Схованка під гранітним пам'ятником","Укрытие под гранитным памятником","Hiding under a granite monument","מסתור מתחת למצבת גרניט"),
-  x:L("Під час облав в окупованому Лучинці юний Михайло Барштейн ховався на старому єврейському цвинтарі, у склепі під масивним гранітним пам'ятником Когана. Це врятувало його від відправки на примусові роботи.","Во время облав в оккупированном Лучинце юный Михаил Барштейн прятался на старом еврейском кладбище, в склепе под массивным гранитным памятником Когана. Это спасло его от отправки на принудительные работы.","During the roundups in occupied Luchinets, young Mikhail Barshtein hid in the old Jewish cemetery, in a vault beneath the massive granite Kogan monument. It saved him from being sent to forced labor.","בזמן הסריקות בלוצ'ינץ הכבושה הסתתר מיכאל ברשטיין הצעיר בבית הקברות היהודי הישן, בקבר מתחת למצבת הגרניט הגדולה של משפחת קוגן. זה הציל אותו מגירוש לעבודות כפייה.")},
- {t:L("Гетто, голод і тиф","Гетто, голод и тиф","Ghetto, hunger and typhus","גטו, רעב וטיפוס"),
-  x:L("Влітку 1941 року Фроїма Барштейна мобілізували, і він зник безвісти. Його дружина Мінця залишилася в гетто Лучинця з трьома синами. Родина пережила скупчення в колгоспній стайні, голод і важкий тиф матері.","Летом 1941 года Фроима Барштейна призвали в армию, и он пропал без вести. Его жена Минця осталась в лучинецком гетто с тремя сыновьями. Семья пережила скученность в колхозной конюшне, голод и тяжёлый тиф матери.","In the summer of 1941 Froim Barshtein was drafted and went missing. His wife Mintsya stayed in the Luchinets ghetto with their three sons. The family survived being herded into the kolkhoz stable, hunger and the mother's severe typhus.","בקיץ 1941 גויס פרוים ברשטיין ונעלם. אשתו מינציה נשארה בגטו לוצ'ינץ עם שלושת בניהם. המשפחה שרדה צפיפות באורווה של הקולחוז, רעב וטיפוס קשה של האם.")},
- {t:L("Єдиний раз, коли мама підняла руку","Единственный раз, когда мама подняла руку","The only time Mother raised her hand","הפעם היחידה שאמא הרימה יד"),
-  x:L("За спогадами доньки, Клара Спектор була дуже лагідною людиною й лише одного разу вдарила дитину, коли мала затрималася й пізно повернулася додому. Тоді ходили тривожні чутки про викрадення дітей, і цей зрив був материнським страхом.","По воспоминаниям дочери, Клара Спектор была очень мягким человеком и лишь однажды ударила ребёнка, когда малышка задержалась и поздно вернулась домой. Тогда ходили тревожные слухи о похищении детей, и этот срыв был материнским страхом.","According to her daughter, Clara Spector was a very gentle person and struck her child only once, when the little girl came home late. Alarming rumors of child abductions were going around, and that moment came from a mother's fear.","לפי זיכרונות בתה, קלרה ספקטור הייתה אדם רך מאוד והכתה את ילדתה רק פעם אחת, כשהקטנה איחרה לחזור הביתה. אז נפוצו שמועות מדאיגות על חטיפת ילדים, והרגע הזה נבע מפחדה של אם.")}
-];
-
-const EVENTS=[
- {y:"1930",x:L("Євсей Спектор очолює єврейський колгосп у Лучинці.","Евсей Спектор возглавляет еврейский колхоз в Лучинце.","Evsei Spector heads the Jewish kolkhoz in Luchinets.","אבסיי ספקטור עומד בראש הקולחוז היהודי בלוצ'ינץ.")},
- {y:"~1939",x:L("Клара Спектор і Іван Боднар працюють учителями початкової школи в селі Громівка (запис про шлюб не збережено).","Клара Спектор и Иван Боднар работают учителями начальной школы в селе Громовка (запись о браке не сохранилась).","Clara Spector and Ivan Bodnar work as primary-school teachers in the village of Gromovka (the marriage record has not survived).","קלרה ספקטור ואיוון בודנר מלמדים בבית ספר יסודי בכפר גרומובקה (רישום הנישואין לא נשמר).")},
- {y:"1940",x:L("3 квітня в Громівці народжується донька Клари та Івана.","3 апреля в Громовке рождается дочь Клары и Ивана.","On 3 April a daughter is born to Clara and Ivan in Gromovka.","ב-3 באפריל נולדה בגרומובקה בת לקלרה ולאיוון.")},
- {y:"1941",x:L("Червень: Фроїма Барштейна призвано до армії, у серпні він зникає безвісти. Лучинець окуповано, родина в гетто.","Июнь: Фроима Барштейна призывают в армию, в августе он пропадает без вести. Лучинец оккупирован, семья в гетто.","June: Froim Barshtein is drafted; in August he goes missing. Luchinets is occupied and the family is in the ghetto.","יוני: פרוים ברשטיין מגויס לצבא, באוגוסט הוא נעלם. לוצ'ינץ כבושה והמשפחה בגטו.")},
- {y:"1944",x:L("23 березня: Лучинець визволяють радянські війська.","23 марта: Лучинец освобождают советские войска.","23 March: Luchinets is liberated by Soviet troops.","23 במרץ: לוצ'ינץ משוחררת על ידי הצבא האדום.")},
- {y:"1947",x:L("Повоєнний голод: помирає Євсей Спектор. Малка та п'ятеро їхніх дітей виживають.","Послевоенный голод: умирает Евсей Спектор. Малка и пятеро их детей выживают.","Postwar famine: Evsei Spector dies. Malka and their five children survive.","הרעב שאחרי המלחמה: אבסיי ספקטור מת. מלכה וחמשת ילדיהם שורדים.")},
- {y:"1971",x:L("25 листопада у Володіївцях помирає Клара Спектор-Боднар.","25 ноября в Володиевцах умирает Клара Спектор-Боднар.","On 25 November Clara Spector-Bodnar dies in Volodiivtsi.","ב-25 בנובמבר קלרה ספקטור-בודנר מתה בוולודייבצי.")},
- {y:"1995",x:L("Михайло Барштейн репатріюється до Ізраїлю (23 березня).","Михаил Барштейн репатриируется в Израиль (23 марта).","Mikhail Barshtein immigrates to Israel (23 March).","מיכאל ברשטיין עולה לישראל (23 במרץ).")},
- {y:"1997–98",x:L("Володимир (1997) і Михайло (1998) дають інтерв'ю для архіву Фонду Шоа.","Владимир (1997) и Михаил (1998) дают интервью для архива Фонда Шоа.","Vladimir (1997) and Mikhail (1998) give interviews for the Shoah Foundation archive.","ולדימיר (1997) ומיכאל (1998) מעידים עבור ארכיון קרן שואה.")}
-];
-
-/* Видео-интервью. yt = часть ссылки YouTube после youtu.be/ или v=.
-   ВНИМАНИЕ: порядок ссылок угадан по порядку вашего сообщения (1-я = Михаил, 2-я = Владимир). ПРОВЕРЬТЕ и поменяйте местами, если нужно. */
-const INTERVIEWS=[
- {pid:"m1",yt:"diMly7KauX4",vha:"USCINTERV_0043507",
-  meta:L("14 липня 1998 · Кір'ят-Ям, Ізраїль","14 июля 1998 · Кирьят-Ям, Израиль","14 July 1998 · Kiryat Yam, Israel","14 ביולי 1998 · קריית ים, ישראל"),
-  topics:L(["Довоєнний Лучинець, родина Спектор і єврейський колгосп","Окупація, гетто, тиф і схованки під час облав","Визволення 1944, повоєнні роки, робота ветлікарем, переїзд до Ізраїлю"].join("|"),["Довоенный Лучинец, семья Спектор и еврейский колхоз","Оккупация, гетто, тиф и укрытия во время облав","Освобождение 1944, послевоенные годы, работа ветврачом, переезд в Израиль"].join("|"),["Prewar Luchinets, the Spector family and the Jewish kolkhoz","Occupation, the ghetto, typhus and hiding during roundups","Liberation in 1944, the postwar years, work as a veterinarian, moving to Israel"].join("|"),["לוצ'ינץ שלפני המלחמה, משפחת ספקטור והקולחוז היהודי","כיבוש, גטו, טיפוס והסתתרות בזמן סריקות","השחרור ב-1944, שנות אחרי המלחמה, עבודה כווטרינר, העלייה לישראל"].join("|"))},
- {pid:"v1",yt:"XfACgiQKQIw",vha:"USCINTERV_0035611",
-  meta:L("30 вересня 1997 · Флорешти, Молдова","30 сентября 1997 · Флорешты, Молдова","30 September 1997 · Floresti, Moldova","30 בספטמבר 1997 · פלורשט, מולדובה"),
-  topics:L(["Дитинство в Лучинці, дід Євсей, баба Малка й тітка Клара","Гетто очима дитини: стайня, комендатура, голод, мати з трьома синами","Визволення, служба у Львові, життя в Молдові"].join("|"),["Детство в Лучинце, дед Евсей, бабушка Малка и тётя Клара","Гетто глазами ребёнка: конюшня, комендатура, голод, мать с тремя сыновьями","Освобождение, служба во Львове, жизнь в Молдавии"].join("|"),["Childhood in Luchinets, grandfather Evsei, grandmother Malka and aunt Clara","The ghetto through a child's eyes: the stable, the commandant's office, hunger, a mother with three sons","Liberation, army service in Lviv, life in Moldova"].join("|"),["ילדות בלוצ'ינץ, הסב אבסיי, הסבתא מלכה והדודה קלרה","הגטו בעיני ילד: האורווה, הקומנדנטורה, רעב, אם עם שלושה בנים","השחרור, שירות צבאי בלבוב, חיים במולדובה"].join("|"))}
-];
-const jgUrl=c=>"https://www.jewishgen.org/search/usc-shoah-record.php?rec="+c;
-
-/* Варианты написания имён (помогают поиску в архивах) */
-const NAMES=[
- {p:"e1",v:"Евсей / Овсей / Овший / Ишия"},
- {p:"e2",v:"Малка / Молка · Калихман (Kalikhman)"},
- {p:"kl",v:"Клара / Хайка · отчество: Евсеевна, Овсеевна, Євсіївна, Мойсеевна"},
- {p:L("Боднар (прізвище)","Боднар (фамилия)","Bodnar (surname)","בודנר (שם משפחה)"),v:"Бондар → Боднар (исправлено в документах в 1956 г.)"},
- {p:"mi",v:"Минця / Минция"},
- {p:"fr",v:"Фроим / Фройка / Фройко / Фёдор / Волк"},
- {p:"m1",v:"Михаил / Мейлых / Муня / Эммануил"},
- {p:"v1",v:"Владимир / Велвл (Velvl)"},
- {p:"o1",v:"Ойвид / Ойвет / Авдей"},
- {p:"a1",v:"Айзик / Азик / Аркадий"},
- {p:"f1",v:"Фрейда / Фрида / Freiga"}
-];
-
-const SOURCES=[
- {x:L("Архів Фонду Шоа (VHA): інтерв'ю Михайла Барштейна, запис USCINTERV_0043507, код 45527","Архив Фонда Шоа (VHA): интервью Михаила Барштейна, запись USCINTERV_0043507, код 45527","Shoah Foundation archive (VHA): interview with Mikhail Barshtein, record USCINTERV_0043507, code 45527","ארכיון קרן שואה (VHA): ראיון עם מיכאל ברשטיין, רשומה USCINTERV_0043507, קוד 45527"),u:jgUrl("USCINTERV_0043507")},
- {x:L("Архів Фонду Шоа (VHA): інтерв'ю Володимира Барштейна, запис USCINTERV_0035611, код 36832","Архив Фонда Шоа (VHA): интервью Владимира Барштейна, запись USCINTERV_0035611, код 36832","Shoah Foundation archive (VHA): interview with Vladimir Barshtein, record USCINTERV_0035611, code 36832","ארכיון קרן שואה (VHA): ראיון עם ולדימיר ברשטיין, רשומה USCINTERV_0035611, קוד 36832"),u:jgUrl("USCINTERV_0035611")},
- {x:L("База даних Яд Вашем: записи про родину Спектор-Барштейн (№ 14778608, № 1219147)","База данных Яд Вашем: записи о семье Спектор-Барштейн (№ 14778608, № 1219147)","Yad Vashem database: records on the Spector-Barshtein family (nos. 14778608, 1219147)","מאגר יד ושם: רשומות על משפחת ספקטור-ברשטיין (מס' 14778608, 1219147)")},
- {x:L("Державний архів Вінницької області: відповіді на запити 2026 року (запису про шлюб 1938–1939 років не знайдено)","Государственный архив Винницкой области: ответы на запросы 2026 года (записи о браке 1938–1939 годов не найдено)","State Archive of Vinnytsia Oblast: replies to 2026 requests (no 1938–1939 marriage record found)","הארכיון הממלכתי של מחוז וינניצה: תשובות לפניות 2026 (לא נמצא רישום נישואין 1938–1939)")},
- {x:L("Фаїна Вінокурова, нариси з історії Голокосту в Копайгородському районі, портал «Євреї України»","Фаина Винокурова, очерки по истории Холокоста в Копайгородском районе, портал «Евреи Украины»","Faina Vinokurova, essays on the Holocaust history of the Kopaihorod district, the \"Jews of Ukraine\" portal","פאינה וינוקורובה, מסות על תולדות השואה במחוז קופיגורוד, פורטל «יהודי אוקראינה»")},
- {x:L("Цивільні записи про народження й смерть та сімейні спогади","Записи актов гражданского состояния о рождении и смерти и семейные воспоминания","Civil birth and death records and family recollections","רישומי לידה ופטירה וזיכרונות משפחתיים")}
-];
-
-/* ============================================================
-   4. ДВИЖОК (обычно трогать не нужно)
-   ============================================================ */
-const LANGS=["uk","ru","en","he"],LBL={uk:"UK",ru:"RU",en:"EN",he:"עב"};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lang=pick(),RTL=false;
-function pick(){
-  const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))return q;
-  try{const s=localStorage.getItem("lang");if(LANGS.includes(s))return s}catch(e){}
-  const n=(navigator.language||"en").slice(0,2).toLowerCase();
-  return n==="iw"?"he":LANGS.includes(n)?n:"en";
-}
-const g=o=>o[lang]||o.en;
-const P=id=>PEOPLE.find(p=>p.id===id);
-const yrs=p=>p.born?`${p.born}–${p.died??"?"}`:"";
-
-/* палитра: фиолетовый / оранжевый / синий, переливается или фиксируется */
-const PAL=[[139,92,246],[255,138,61],[59,130,246]];
-let mode="auto";
-try{const m=localStorage.getItem("pal");if(["auto","0","1","2"].includes(m))mode=m}catch(e){}
-const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function setVars(a,b,c){const r=document.documentElement.style;[["a",a],["b",b],["c",c]].forEach(([k,v])=>{const s=v.map(Math.round).join(",");r.setProperty("--"+k+"-rgb",s);r.setProperty("--"+k,"rgb("+s+")")})}
-const mix=(x,y,t)=>x.map((v,i)=>v+(y[i]-v)*t),ease=t=>t*t*(3-2*t);
-function applyPal(ts){
-  if(mode==="auto"&&!calm){
-    const STEP=12000,p=(ts%(STEP*3))/STEP,i=Math.floor(p)%3,q=p-Math.floor(p),f=ease(Math.min(1,Math.max(0,(q-.4)/.6)));
-    setVars(mix(PAL[i],PAL[(i+1)%3],f),mix(PAL[(i+1)%3],PAL[(i+2)%3],f),mix(PAL[(i+2)%3],PAL[i],f));
-  }else{const k=mode==="auto"?0:+mode;setVars(PAL[k],PAL[(k+1)%3],PAL[(k+2)%3])}
-}
-function setPal(m){mode=m;try{localStorage.setItem("pal",m)}catch(e){}applyPal(performance.now());drawTheme()}
-function drawTheme(){
-  const t=T[lang],defs=[["auto",t.th_auto,"conic-gradient(#8b5cf6,#ff8a3d,#3b82f6,#8b5cf6)"],["0",t.th_pur,"#8b5cf6"],["1",t.th_ora,"#ff8a3d"],["2",t.th_blu,"#3b82f6"]];
-  $("#th").innerHTML=defs.map(([k,n,bg])=>`<button data-pal="${k}" class="${k===mode?"on":""}" title="${esc(n)}" aria-label="${esc(n)}" style="background:${bg}"></button>`).join("");
-}
-applyPal(performance.now());
-if(!calm)setInterval(()=>{if(mode==="auto")applyPal(performance.now())},130);
-
-function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}history.replaceState(null,"","?lang="+l+location.hash);render()}
-
-function render(){
-  const t=T[lang];RTL=lang==="he";
-  document.documentElement.lang=lang;document.documentElement.dir=RTL?"rtl":"ltr";
-  document.title=g(FAMILY)+" — "+t.kicker;
-  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t[el.dataset.i]);
-  $("#logoName").textContent=g(FAMILY);$("#heroName").textContent=g(FAMILY);
-  $("#langs").innerHTML=LANGS.map(l=>`<button class="${l===lang?"on":""}" data-l="${l}">${LBL[l]}</button>`).join("");
-  drawTheme();
-  // stats
-  const gens=new Set(PEOPLE.map(p=>p.gen)).size,minY=Math.min(...PEOPLE.filter(p=>p.born).map(p=>parseInt(p.born)));
-  const st=[[gens,t.st_gen],[PEOPLE.length,t.st_ppl],[new Date().getFullYear()-minY,t.st_yrs],[STORIES.length+INTERVIEWS.length,t.st_sto]];
-  $("#stats").innerHTML=st.map(([n,l])=>`<div class="stat"><b class="grad">${n}</b><span>${esc(l)}</span></div>`).join("");
-  // stories
-  $("#sgrid").innerHTML=STORIES.map((s,i)=>`<article class="story glass rv"><i class="grad">0${i+1}</i><h3>${esc(g(s.t))}</h3><p>${esc(g(s.x))}</p></article>`).join("");
-  // timeline
-  $("#tl").innerHTML=EVENTS.map(e=>`<div class="ev rv"><b class="grad">${esc(e.y)}</b><p>${esc(g(e.x))}</p></div>`).join("");
-  buildTree();
-  // people
-  $("#pgrid").innerHTML=PEOPLE.map(p=>`<button class="card glass rv" data-id="${p.id}"><div class="av">${p.photo?`<img src="${esc(p.photo)}" alt="">`:esc(g(p.name)[0])}</div><h3>${esc(g(p.name))}</h3><span>${esc(yrs(p))}</span></button>`).join("");
-  // interviews
-  $("#ivgrid").innerHTML=INTERVIEWS.map((v,i)=>{
-    const p=P(v.pid),ok=!!v.yt;
-    const bg=ok?`style="background-image:linear-gradient(#0000,#000a),url(https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg)"`:"";
-    return `<article class="iv glass rv"><div class="vid" data-v="${i}" ${bg}><div class="pl">▶</div>${ok?"":`<div class="hint">${esc(t.iv_hint)}</div>`}</div>
-      <div class="ivb"><h3>${esc(g(p.name))}</h3><div class="meta">${esc(g(v.meta))}</div>
-      <ul>${g(v.topics).split("|").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="row">${ok?`<a class="btn ghost" href="https://youtu.be/${esc(v.yt)}" target="_blank" rel="noopener">${esc(t.iv_watch)} · YouTube ↗</a>`:""}<a class="btn ghost" href="${esc(jgUrl(v.vha))}" target="_blank" rel="noopener">${esc(t.iv_card)} ↗</a></div></div></article>`}).join("");
-  // archive
-  const num=n=>n.toLocaleString(lang);
-  $("#arbox").innerHTML=`<p>${esc(t.ar_t1)}</p>
-    <p class="facts">${esc(t.ar_facts.replace("{n}",num(60394)).replace("{l}","45").replace("{c}","69"))}</p>
-    <p class="src">${esc(t.ar_src)}</p>
-    <h3>${esc(t.ar_how_h)}</h3><ol>${t.ar_how.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
-    <div class="row"><a class="btn" href="https://vha.usc.edu" target="_blank" rel="noopener">vha.usc.edu ↗</a><a class="btn" href="https://www.jewishgen.org/search/" target="_blank" rel="noopener">JewishGen ↗</a></div>`;
-  // names + sources
-  $("#ntb").innerHTML=NAMES.map(n=>`<tr><td>${esc(typeof n.p==="string"?g(P(n.p).name):g(n.p))}</td><td>${esc(n.v)}</td></tr>`).join("");
-  $("#srcl").innerHTML=SOURCES.map(s=>`<li class="glass rv">${s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(g(s.x))}</a>`:esc(g(s.x))}</li>`).join("");
-  $("#mail").href="mailto:"+CONFIG.email;
-  observe();
-}
-
-function buildTree(){
-  const gens=[...new Set(PEOPLE.map(p=>p.gen))].sort((a,b)=>a-b);
-  const rows=gens.map(n=>PEOPLE.filter(p=>p.gen===n));
-  const maxN=Math.max(...rows.map(r=>r.length)),W=Math.max(760,maxN*160),RH=170,H=rows.length*RH+30,pos={};
-  rows.forEach((r,ri)=>r.forEach((p,i)=>{let x=(i+1)*W/(r.length+1);if(RTL)x=W-x;pos[p.id]={x,y:50+ri*RH}}));
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img"><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a)"/><stop offset="1" style="stop-color:var(--c)"/></linearGradient></defs>`;
-  PEOPLE.forEach(c=>c.parents.forEach(pid=>{const a=pos[pid],b=pos[c.id];if(!a||!b)return;const m=(a.y+b.y)/2;
-    s+=`<path class="edge" d="M${a.x} ${a.y} C${a.x} ${m},${b.x} ${m},${b.x} ${b.y}"/>`}));
-  PEOPLE.forEach(p=>{if(p.spouse&&p.id<p.spouse){const a=pos[p.id],b=pos[p.spouse];if(a&&b)s+=`<line class="sp" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`}});
-  PEOPLE.forEach((p,i)=>{const q=pos[p.id],first=g(p.name).split(" ")[0];
-    s+=`<g class="node" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(g(p.name))}" transform="translate(${q.x},${q.y})">
-      <circle class="halo2" r="22" style="animation-delay:${(i*.7)%4}s"/><circle class="dot" r="6"/>
-      <text class="nm" y="42" text-anchor="middle">${esc(first)}</text><text class="yr" y="60" text-anchor="middle">${esc(yrs(p))}</text></g>`});
-  $("#treebox").innerHTML=s+"</svg>";
-}
-
-function openP(id){
-  const p=P(id),t=T[lang],kids=PEOPLE.filter(c=>c.parents.includes(id));
-  const chips=ids=>`<div class="chips">${ids.map(i=>`<button class="chip" data-id="${i}">${esc(g(P(i).name))}</button>`).join("")}</div>`;
-  const row=(k,v)=>v?`<div class="mrow"><small>${esc(t[k])}</small>${v}</div>`:"";
-  $("#mbox").innerHTML=`<button class="mx" data-close aria-label="${esc(t.close)}">✕</button>
-    <div class="av" style="width:76px;height:76px;font-size:30px">${p.photo?`<img src="${esc(p.photo)}" alt="">`:esc(g(p.name)[0])}</div>
-    <h3>${esc(g(p.name))}</h3><div style="color:var(--mut)">${esc(yrs(p))}</div>
-    ${row("place",p.place?esc(g(p.place)):"")}
-    <div class="mrow">${esc(g(p.bio))}</div>
-    ${row("parents",p.parents.filter(P).length?chips(p.parents.filter(P)):"")}
-    ${row("spouse",p.spouse&&P(p.spouse)?chips([p.spouse]):"")}
-    ${row("children",kids.length?chips(kids.map(k=>k.id)):"")}`;
-  $("#modal").classList.add("open");
-}
-const closeM=()=>$("#modal").classList.remove("open");
-
-document.addEventListener("click",e=>{
-  const l=e.target.closest("[data-l]");if(l)return setLang(l.dataset.l);
-  const pl=e.target.closest("[data-pal]");if(pl)return setPal(pl.dataset.pal);
-  if(e.target.closest("[data-close]")||e.target===$("#modal"))return closeM();
-  const n=e.target.closest("[data-id]");if(n)return openP(n.dataset.id);
-  const v=e.target.closest("[data-v]");
-  if(v&&!v.querySelector("iframe")){const id=INTERVIEWS[v.dataset.v].yt;if(id){v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>`}}
-  if(e.target.closest("#nav a"))$("#nav").classList.remove("open");
-});
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")closeM();
-  if(e.key==="Enter"&&e.target.classList.contains("node"))openP(e.target.dataset.id);
-});
-$("#burger").onclick=()=>$("#nav").classList.toggle("open");
-
-let io;
-function observe(){
-  io&&io.disconnect();
-  io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
-  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-}
-
-/* звёздное небо */
-(function(){
-  const c=$("#stars"),x=c.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);
-  let w,h,S=[];
-  function rs(){
-    w=c.width=innerWidth*dpr;h=c.height=innerHeight*dpr;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";
-    S=Array.from({length:Math.round(innerWidth*innerHeight/5500)},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*.9+.1,p:Math.random()*6.28,c:Math.random()<.2?"#ffd2a8":Math.random()<.35?"#c9b8ff":"#fff"}));
-  }
-  function draw(t){
-    x.clearRect(0,0,w,h);const sy=scrollY*dpr;
-    for(const s of S){
-      const y=((s.y-sy*s.z*.35)%h+h)%h,a=calm?.7:.35+.65*Math.abs(Math.sin(t/1600*s.z+s.p));
-      x.globalAlpha=a;x.fillStyle=s.c;const r=s.z*1.7*dpr;x.fillRect(s.x,y,r,r);
+  <style>
+    :root {
+      --bg-deep: #030308;
+      --amber-glow: #ff8c3b;
+      --amber-core: #ff6b1a;
+      --star-white: #ffffff;
+      --line-subtle: rgba(255, 255, 255, 0.12);
     }
-    if(!calm)requestAnimationFrame(draw);
-  }
-  addEventListener("resize",()=>{rs();calm&&draw(0)});rs();requestAnimationFrame(draw);
-})();
 
-render();
-</script>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #030308;
+      color: #f4f4f8;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: #030308;
+      min-height: 100vh;
+    }
+
+    .font-serif-cosmic {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Полноэкранный динамический космический фон */
+    #cosmos-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Плавный цветовой слой атмосферы, меняющийся при скролле */
+    #atmosphere-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: background 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.03) 0%, rgba(3, 3, 8, 0) 65%);
+    }
+
+    /* Интро-оверлей */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #030308;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+
+    #intro-overlay.hidden-intro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* Пульсация звезды */
+    @keyframes starPulseAmber {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 140, 59, 0.75), 0 0 24px rgba(255, 107, 26, 0.35);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(255, 140, 59, 1), 0 0 38px rgba(255, 107, 26, 0.6);
+        transform: scale(1.14);
+      }
+    }
+
+    @keyframes starPulseWhite {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 24px rgba(255, 255, 255, 0.35);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(255, 255, 255, 1), 0 0 36px rgba(200, 225, 255, 0.65);
+        transform: scale(1.14);
+      }
+    }
+
+    .star-node-amber {
+      background: radial-gradient(circle, #fff3e6 0%, #ff8c3b 55%, #ff6b1a 100%);
+      animation: starPulseAmber 3.6s infinite ease-in-out;
+    }
+
+    .star-node-white {
+      background: radial-gradient(circle, #ffffff 0%, #e6f0ff 65%, rgba(255, 255, 255, 0.8) 100%);
+      animation: starPulseWhite 3.6s infinite ease-in-out;
+    }
+
+    /* Свеча памяти */
+    @keyframes candleFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.92; }
+      35% { transform: scaleY(1.08) scaleX(0.95); opacity: 1; }
+      70% { transform: scaleY(0.95) scaleX(1.04); opacity: 0.85; }
+    }
+
+    .candle-flame {
+      animation: candleFlicker 2.4s infinite ease-in-out;
+      transform-origin: bottom center;
+    }
+
+    /* Стили графового древа поколений из gemini-code */
+    .genealogy-tree-box {
+      overflow-x: auto;
+      padding: 20px 12px 24px;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 140, 59, 0.22);
+      background: radial-gradient(circle at 50% 18%, rgba(255, 140, 59, 0.08), rgba(7, 8, 18, 0.82) 72%);
+      backdrop-filter: blur(10px);
+    }
+
+    .genealogy-tree-box svg {
+      display: block;
+      margin-inline: auto;
+      min-width: 920px;
+      width: 100%;
+      height: auto;
+    }
+
+    .tree-edge {
+      fill: none;
+      stroke: rgba(255, 140, 59, 0.48);
+      stroke-width: 1.5;
+    }
+
+    .tree-edge.live-edge {
+      stroke-dasharray: 4 4;
+      stroke: rgba(255, 255, 255, 0.36);
+    }
+
+    .tree-spouse-link {
+      stroke: rgba(226, 68, 52, 0.85);
+      stroke-width: 1.4;
+      stroke-dasharray: 3 4;
+    }
+
+    .tree-node {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .tree-node .node-halo {
+      fill: rgba(255, 140, 59, 0.2);
+      transition: r 0.25s ease, fill 0.25s ease;
+    }
+
+    .tree-node.live-node .node-halo {
+      fill: rgba(130, 175, 255, 0.24);
+    }
+
+    .tree-node .node-dot {
+      fill: #ffffff;
+      filter: drop-shadow(0 0 7px rgba(255, 140, 59, 0.85));
+    }
+
+    .tree-node.live-node .node-dot {
+      filter: drop-shadow(0 0 7px rgba(210, 228, 255, 0.9));
+    }
+
+    .tree-node:hover .node-halo,
+    .tree-node:focus-visible .node-halo {
+      fill: rgba(255, 140, 59, 0.42);
+      r: 25px;
+    }
+
+    .tree-node .node-name {
+      fill: #f5f6fc;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .tree-node .node-years {
+      fill: #ffb978;
+      font-size: 11px;
+    }
+
+    .tree-node.live-node .node-years {
+      fill: #b8c7e8;
+    }
+
+    /* Минималистичные линии и подсветка при переходе по якорю */
+    .highlight-flash {
+      animation: flashHighlight 1.8s ease-out;
+    }
+
+    @keyframes flashHighlight {
+      0% { box-shadow: 0 0 0 1px rgba(255, 140, 59, 0.95), 0 0 35px rgba(255, 140, 59, 0.45); }
+      100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 0 rgba(255, 140, 59, 0); }
+    }
+
+    /* Строки манифеста в интро */
+    .manifesto-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .manifesto-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Тонкий скроллбар */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030308;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[#030308] text-white antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Полноэкранный динамический космос -->
+  <canvas id="cosmos-bg"></canvas>
+  <div id="atmosphere-layer"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. ВСТУПИТЕЛЬНАЯ АНИМАЦИЯ (КОСМОС -> ГАЛАКТИКА -> ДЕВА)     -->
+  <!-- ========================================================= -->
+  <div id="intro-overlay" role="dialog" aria-label="Вступление в Космос Рода">
+    <canvas id="intro-canvas"></canvas>
+
+    <!-- Кнопка пропустить -->
+    <button id="skip-intro-btn" type="button"
+      class="fixed top-5 right-5 z-20 px-4 py-2 text-xs tracking-widest uppercase text-white/60 hover:text-white border border-white/15 hover:border-white/40 rounded-full backdrop-blur-md transition">
+      <span data-i18n="skip">Пропустить</span>
+    </button>
+
+    <!-- Подсказка нажать на созвездие Девы -->
+    <div id="virgo-prompt"
+      class="relative z-10 pointer-events-none text-center px-6 mt-56 sm:mt-64 opacity-0 transition-opacity duration-1000">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-amber-200/80 mb-2" data-i18n="virgoLabel">
+        Созвездие Девы · 09.09.2003
+      </p>
+      <p class="text-sm sm:text-base text-white/85 font-light tracking-wide animate-pulse" data-i18n="virgoTap">
+        Нажмите на созвездие, чтобы услышать голос рода
+      </p>
+    </div>
+
+    <!-- Философский манифест после клика на созвездие Девы -->
+    <div id="manifesto-box"
+      class="relative z-10 max-w-2xl mx-auto px-6 text-center hidden flex-col items-center justify-center">
+      <div class="space-y-3 sm:space-y-4 font-serif-cosmic text-xl sm:text-3xl leading-relaxed text-white/95">
+        <p class="manifesto-line text-amber-200" data-line="0" data-i18n="mLine1">Наш род. Наша сила. Наши корни. Наше будущее.</p>
+        <p class="manifesto-line text-white/90 text-lg sm:text-2xl" data-line="1" data-i18n="mLine2">
+          В каждой клетке нашей крови живёт та самая звёздная пыль и редкие молекулы, из которых рождались далёкие звёзды —
+        </p>
+        <p class="manifesto-line text-amber-100/90 text-lg sm:text-2xl italic" data-line="2" data-i18n="mLine3">
+          память поколений, соединяющая прошлое и вечность.
+        </p>
+      </div>
+
+      <button id="enter-cosmos-btn" type="button"
+        class="manifesto-line mt-9 px-7 py-3 rounded-full border border-amber-400/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-100 text-xs sm:text-sm uppercase tracking-[0.22em] transition"
+        data-line="3" data-i18n="enterBtn">
+        Войти в космос рода
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ВЕРХНЯЯ МИНИМАЛИСТИЧНАЯ НАВИГАЦИЯ                         -->
+  <!-- ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-30 border-b border-white/[0.06] bg-[#030308]/65 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="#hero-section" class="flex items-center gap-2.5 group">
+        <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_10px_#ff8c3b]"></span>
+        <span class="text-xs sm:text-sm font-medium tracking-[0.18em] uppercase text-white/90 group-hover:text-amber-200 transition" data-i18n="brand">
+          Космос Рода · Викович — Спектор
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-xs tracking-wider uppercase text-white/60">
+        <a href="#tree-section" class="hover:text-amber-300 transition" data-i18n="navTree">Ветвь Спектор</a>
+        <a href="#testimonies-section" class="hover:text-amber-300 transition" data-i18n="navVideos">Свидетельства</a>
+        <a href="#shoah-section" class="hover:text-amber-300 transition" data-i18n="navArchive">Архив Шоа</a>
+        <a href="#investigation-section" class="hover:text-amber-300 transition" data-i18n="navSearch">Расследование</a>
+        <a href="#gallery-section" class="hover:text-amber-300 transition" data-i18n="navMemory">Память</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Переключатель 4 языков -->
+        <div class="flex items-center rounded-full border border-white/15 bg-white/[0.03] p-0.5 text-[11px]" role="group" aria-label="Выбор языка">
+          <button type="button" onclick="setLanguage('ru')" data-lang="ru" class="lang-btn px-2 py-1 rounded-full transition font-medium bg-white/15 text-white">RU</button>
+          <button type="button" onclick="setLanguage('uk')" data-lang="uk" class="lang-btn px-2 py-1 rounded-full transition text-white/55 hover:text-white">UK</button>
+          <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-full transition text-white/55 hover:text-white">EN</button>
+          <button type="button" onclick="setLanguage('he')" data-lang="he" class="lang-btn px-2 py-1 rounded-full transition text-white/55 hover:text-white">HE</button>
+        </div>
+
+        <!-- Кнопка повтора интро -->
+        <button type="button" onclick="replayIntro()" title="Повторить космическое вступление"
+          class="p-2 rounded-full border border-white/15 text-white/60 hover:text-amber-200 hover:border-amber-400/40 transition" aria-label="Повторить интро">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- ОСНОВНОЙ КОНТЕНТ                                          -->
+  <!-- ========================================================= -->
+  <main class="relative z-10 pt-14">
+
+    <!-- ======================================================= -->
+    <!-- 2. HERO: ТЁМНЫЙ КОСМОС, СОЗВЕЗДИЕ ДЕВЫ И 4 ЛУЧА БЕЗ ПОДЛОЖЕК -->
+    <!-- ======================================================= -->
+    <section id="hero-section" data-atmosphere="hero"
+      class="relative min-h-[92vh] flex flex-col items-center justify-center px-4 py-12 overflow-hidden">
+
+      <!-- Интерактивная SVG-схема созвездия Девы и 4 лучей БЕЗ подложек -->
+      <div class="relative w-full max-w-5xl mx-auto flex flex-col items-center">
+        <div class="text-center mb-4 sm:mb-6">
+          <span class="text-[11px] uppercase tracking-[0.3em] text-white/45" data-i18n="heroOriginLabel">
+            Точка отсчёта · Созвездие Девы
+          </span>
+          <h1 class="mt-2 font-serif-cosmic text-3xl sm:text-5xl font-normal tracking-wide text-white">
+            <span data-i18n="heroTitle">Викович Андрей Николаевич</span>
+          </h1>
+          <p class="mt-1 text-xs sm:text-sm text-white/55 tracking-widest">
+            09.09.2003 · <span id="hero-hebrew-date" class="text-amber-200/80"></span>
+          </p>
+        </div>
+
+        <!-- SVG Созвездие Девы + 4 расходящихся луча -->
+        <div class="relative w-full max-w-4xl aspect-[16/10] sm:aspect-[16/8]">
+          <svg viewBox="0 0 1000 520" class="w-full h-full overflow-visible select-none">
+            <defs>
+              <radialGradient id="virgoCoreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+                <stop offset="45%" stop-color="#ff8c3b" stop-opacity="0.10" />
+                <stop offset="100%" stop-color="#030308" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="raySpektor" x1="50%" y1="45%" x2="20%" y2="88%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                <stop offset="45%" stop-color="#ff8c3b" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#ff6b1a" stop-opacity="0.15" />
+              </linearGradient>
+              <linearGradient id="rayDim1" x1="50%" y1="45%" x2="15%" y2="18%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+              </linearGradient>
+              <linearGradient id="rayDim2" x1="50%" y1="45%" x2="85%" y2="18%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+              </linearGradient>
+              <linearGradient id="rayDim3" x1="50%" y1="45%" x2="82%" y2="86%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            <!-- Мягкое безрамочное свечение вокруг центра Девы -->
+            <circle cx="500" cy="235" r="150" fill="url(#virgoCoreGlow)" />
+
+            <!-- 4 ЛУЧА ОТ ТОЧКИ ОТСЧЁТА -->
+            <line x1="500" y1="235" x2="210" y2="435" stroke="url(#raySpektor)" stroke-width="2" />
+            <line x1="500" y1="235" x2="175" y2="95" stroke="url(#rayDim1)" stroke-width="1" stroke-dasharray="4 6" />
+            <line x1="500" y1="235" x2="825" y2="95" stroke="url(#rayDim2)" stroke-width="1" stroke-dasharray="4 6" />
+            <line x1="500" y1="235" x2="800" y2="435" stroke="url(#rayDim3)" stroke-width="1" stroke-dasharray="4 6" />
+
+            <!-- СОЗВЕЗДИЕ ДЕВЫ (VIRGO) В ЦЕНТРЕ -->
+            <g stroke="rgba(255,255,255,0.45)" stroke-width="1.1" fill="none">
+              <polyline points="435,205 468,195 500,235 535,215 568,185" />
+              <polyline points="500,235 488,272 522,292 554,265" />
+              <line x1="468" y1="195" x2="482" y2="162" />
+            </g>
+            <circle cx="435" cy="205" r="2.2" fill="#ffffff" />
+            <circle cx="468" cy="195" r="2.6" fill="#ffffff" />
+            <circle cx="482" cy="162" r="2" fill="#ffffff" opacity="0.8" />
+            <circle cx="500" cy="235" r="5.5" fill="#ffffff" />
+            <circle cx="500" cy="235" r="13" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.9" />
+            <circle cx="535" cy="215" r="2.5" fill="#ffffff" />
+            <circle cx="568" cy="185" r="2.2" fill="#ffffff" />
+            <circle cx="488" cy="272" r="2.5" fill="#ffd9b3" />
+            <circle cx="522" cy="292" r="3" fill="#ff8c3b" />
+            <circle cx="554" cy="265" r="2" fill="#ffffff" opacity="0.8" />
+
+            <!-- УЗЕЛ 1: ВЕТВЬ СПЕКТОР (КЛИКАБЕЛЬНЫЙ) -->
+            <g class="cursor-pointer group" onclick="openSpektorBranch()">
+              <circle cx="210" cy="435" r="28" fill="rgba(255,140,59,0.12)" />
+              <circle cx="210" cy="435" r="14" fill="none" stroke="#ff8c3b" stroke-width="1" stroke-opacity="0.65" />
+              <circle cx="210" cy="435" r="5.5" fill="#ff8c3b" />
+              <text x="210" y="476" text-anchor="middle" fill="#ffbe8a" font-size="14" font-weight="600" letter-spacing="3" class="uppercase">
+                СПЕКТОР
+              </text>
+              <text x="210" y="495" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="11" letter-spacing="1.5">
+                Лучинец · Шаргород · Барштейн · Боднар
+              </text>
+            </g>
+
+            <!-- УЗЕЛ 2: ВЕТВЬ 2 -->
+            <g class="cursor-pointer" onclick="showToast(t('branchInDev'))">
+              <circle cx="175" cy="95" r="3.5" fill="rgba(255,255,255,0.45)" />
+              <circle cx="175" cy="95" r="11" fill="none" stroke="rgba(255,255,255,0.16)" stroke-dasharray="2 3" />
+              <text x="175" y="72" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="11" letter-spacing="2">
+                ВЕТВЬ II · В ИССЛЕДОВАНИИ
+              </text>
+            </g>
+
+            <!-- УЗЕЛ 3: ВЕТВЬ 3 -->
+            <g class="cursor-pointer" onclick="showToast(t('branchInDev'))">
+              <circle cx="825" cy="95" r="3.5" fill="rgba(255,255,255,0.45)" />
+              <circle cx="825" cy="95" r="11" fill="none" stroke="rgba(255,255,255,0.16)" stroke-dasharray="2 3" />
+              <text x="825" y="72" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="11" letter-spacing="2">
+                ВЕТВЬ III · В ИССЛЕДОВАНИИ
+              </text>
+            </g>
+
+            <!-- УЗЕЛ 4: ВЕТВЬ 4 -->
+            <g class="cursor-pointer" onclick="showToast(t('branchInDev'))">
+              <circle cx="800" cy="435" r="3.5" fill="rgba(255,255,255,0.45)" />
+              <circle cx="800" cy="435" r="11" fill="none" stroke="rgba(255,255,255,0.16)" stroke-dasharray="2 3" />
+              <text x="800" y="468" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="11" letter-spacing="2">
+                ВЕТВЬ IV · В ИССЛЕДОВАНИИ
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Минималистичная панель управления доступом и легендой -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs">
+          <div class="flex items-center gap-2 text-amber-300/90">
+            <span class="w-2.5 h-2.5 rounded-full star-node-amber inline-block"></span>
+            <span data-i18n="legendDeparted">Ушедшие (память поколений)</span>
+          </div>
+          <div class="flex items-center gap-2 text-white/90">
+            <span class="w-2.5 h-2.5 rounded-full star-node-white inline-block"></span>
+            <span data-i18n="legendLiving">Живые родственники</span>
+          </div>
+
+          <button id="living-lock-btn" type="button" onclick="toggleLivingModal()"
+            class="px-4 py-1.5 rounded-full border border-white/20 hover:border-white/50 bg-white/[0.04] text-white/90 transition flex items-center gap-2">
+            <span id="lock-icon">🔒</span>
+            <span id="lock-btn-text" data-i18n="unlockLiving">Открыть живые ветви</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 3. ИНТЕРАКТИВНОЕ ДРЕВО ВЕТВИ СПЕКТОР (ИЗ GEMINI-CODE)     -->
+    <!-- ======================================================= -->
+    <section id="tree-section" data-atmosphere="spektor" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6 mb-8">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-amber-400/90" data-i18n="spektorKicker">
+            Еврейская линия · Лучинец — Шаргород — Громовка
+          </p>
+          <h2 class="mt-1 font-serif-cosmic text-3xl sm:text-4xl text-white" data-i18n="spektorTitle">
+            Древо рода Спектор — Барштейн — Боднар
+          </h2>
+        </div>
+
+        <!-- Переключатель вида: Древо поколений / Семейные истории -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="tab-tree-btn" onclick="switchSpektorTab('tree')"
+            class="px-4 py-2 rounded-full text-xs uppercase tracking-wider border border-amber-400/50 bg-amber-500/15 text-amber-200 transition" data-i18n="tabTree">
+            Древо поколений
+          </button>
+          <button type="button" id="tab-stories-btn" onclick="switchSpektorTab('stories')"
+            class="px-4 py-2 rounded-full text-xs uppercase tracking-wider border border-white/15 text-white/65 hover:text-white transition" data-i18n="tabStories">
+            Истории рода (6)
+          </button>
+        </div>
+      </div>
+
+      <!-- Вкладка 1: Интерактивное SVG-древо поколений из gemini-code -->
+      <div id="spektor-tree-view" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
+          <div class="flex flex-wrap items-center gap-5">
+            <span class="flex items-center gap-2">
+              <span class="inline-block w-6 h-[1.5px] bg-amber-400/75"></span>
+              <span>Родитель → потомок</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="inline-block w-6 border-t border-dashed border-red-400/90"></span>
+              <span>Супружеская связь</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="inline-block w-6 border-t border-dashed border-white/45"></span>
+              <span>Живая ветвь (по коду доступа)</span>
+            </span>
+          </div>
+          <span class="text-amber-200/80">Нажмите на звезду человека на древе, чтобы открыть карточку</span>
+        </div>
+
+        <div id="genealogy-tree-box" class="genealogy-tree-box"></div>
+      </div>
+
+      <!-- Вкладка 2: Лента историй и семейных преданий -->
+      <div id="spektor-stories-view" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 4. ВИДЕОСВИДЕТЕЛЬСТВА ВСЕХ БАРШТЕЙНОВ                    -->
+    <!-- ======================================================= -->
+    <section id="testimonies-section" data-atmosphere="testimonies" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto border-t border-white/[0.07]">
+      <div class="mb-10">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-amber-300/80" data-i18n="vidKicker">
+          Устная история · 1997–1998 · Кирьят-Ям и Флорешты
+        </p>
+        <h2 class="mt-1 font-serif-cosmic text-3xl sm:text-4xl text-white" data-i18n="vidTitle">
+          Видеосвидетельства ветви Барштейн
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Карточка 1: Михаил Барштейн -->
+        <article id="video-card-mikhail" class="rounded-2xl border border-amber-500/25 bg-white/[0.02] p-6 transition hover:border-amber-400/50">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full star-node-amber shrink-0"></span>
+              <div>
+                <h3 class="text-lg font-medium text-amber-200">Михаил Фёдорович (Муня) Барштейн</h3>
+                <p class="text-xs text-white/55">1927 – 2012 · Интервью 14.07.1998, г. Кирьят-Ям (Израиль)</p>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-amber-400/30 text-amber-200/90">2 ч 20 мин</span>
+          </div>
+          <p class="mt-4 text-sm text-white/75 leading-relaxed">
+            Старший сын Минци Спектор и Фроима Барштейна. Подробно рассказывает о довоенном Лучинце, деде Евсее — первом председателе еврейского колхоза, бабушке Молке, гетто, тифе, укрытии под памятником Когана и тёте Кларе Спектор.
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <a href="https://www.jewishgen.org/search/usc-shoah-record.php?rec=USCINTERV_0043507" target="_blank" rel="noopener noreferrer"
+              class="text-amber-300 hover:text-amber-200 underline underline-offset-4">
+              Карточка USCINTERV_0043507 ↗
+            </a>
+            <button type="button" onclick="jumpToArchive('archive-usc-43507')"
+              class="text-white/65 hover:text-white transition">
+              Смотреть в блоке Фонда Шоа ↓
+            </button>
+          </div>
+        </article>
+
+        <!-- Карточка 2: Владимир Барштейн -->
+        <article id="video-card-vladimir" class="rounded-2xl border border-amber-500/25 bg-white/[0.02] p-6 transition hover:border-amber-400/50">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full star-node-amber shrink-0"></span>
+              <div>
+                <h3 class="text-lg font-medium text-amber-200">Владимир Фёдорович (Велвл) Барштейн</h3>
+                <p class="text-xs text-white/55">03.10.1935 – 1998 · Интервью 30.09.1997, г. Флорешты (Молдова)</p>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-amber-400/30 text-amber-200/90">1 ч 58 мин</span>
+          </div>
+          <p class="mt-4 text-sm text-white/75 leading-relaxed">
+            Средний сын Минци и Фроима. Воспоминания о гетто в Лучинце, голоде 1947 года, переезде во Флорешты и родословной семьи Спектор — в индексе интервью прямо зафиксирована тётя Клара Спектор (Klara Spektor).
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <a href="https://www.jewishgen.org/search/usc-shoah-record.php?rec=USCINTERV_0035611" target="_blank" rel="noopener noreferrer"
+              class="text-amber-300 hover:text-amber-200 underline underline-offset-4">
+              Карточка USCINTERV_0035611 ↗
+            </a>
+            <button type="button" onclick="jumpToArchive('archive-usc-35611')"
+              class="text-white/65 hover:text-white transition">
+              Смотреть в блоке Фонда Шоа ↓
+            </button>
+          </div>
+        </article>
+
+        <!-- Карточка 3: Татьяна Мордковна Цвокбенкель -->
+        <article id="video-card-tatiana" class="rounded-2xl border border-white/15 bg-white/[0.02] p-6 transition hover:border-white/35">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full star-node-white shrink-0"></span>
+              <div>
+                <h3 class="text-base font-medium text-white">Татьяна Мордковна Барштейн (Цвокбенкель)</h3>
+                <p class="text-xs text-white/50">Род. 27.08.1929, Лучинец · Супруга Михаила Барштейна</p>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-white/15 text-white/70">Свидетельство</span>
+          </div>
+          <p class="mt-3 text-sm text-white/70 leading-relaxed">
+            Видеоинтервью в г. Кирьят-Ям (14.07.1998). Дополняет хронику семьи Барштейн после 1953 г.: жизнь в Вашковцах и Бельцах, рождение дочери Маи (05.11.1954), внуки Игорь и Лариса Розенблит, репатриация 23.03.1995.
+          </p>
+          <div class="mt-4 pt-3 border-t border-white/10 flex justify-between text-xs">
+            <span class="text-white/45">Линия Михаила Барштейна</span>
+            <button type="button" onclick="jumpToArchive('archive-wives')" class="text-white/70 hover:text-white">Привязка в архиве ↓</button>
+          </div>
+        </article>
+
+        <!-- Карточка 4: Гитя Мотелевна Лейдерман -->
+        <article id="video-card-gitya" class="rounded-2xl border border-white/15 bg-white/[0.02] p-6 transition hover:border-white/35">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full star-node-white shrink-0"></span>
+              <div>
+                <h3 class="text-base font-medium text-white">Гитя Мотелевна Барштейн (Лейдерман)</h3>
+                <p class="text-xs text-white/50">Род. 04.02.1937, Лучинец · Супруга Владимира Барштейна</p>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-white/15 text-white/70">Свидетельство</span>
+          </div>
+          <p class="mt-3 text-sm text-white/70 leading-relaxed">
+            Видеоинтервью во Флорештах (30.09.1997). Воспоминания о гетто в Лучинце, школьных годах с Владимиром, жизни во Флорештах и Бельцах, сыновьях Фёдоре (1960) и Зиновии (1963) и внучке Элине.
+          </p>
+          <div class="mt-4 pt-3 border-t border-white/10 flex justify-between text-xs">
+            <span class="text-white/45">Линия Владимира Барштейна</span>
+            <button type="button" onclick="jumpToArchive('archive-wives')" class="text-white/70 hover:text-white">Привязка в архиве ↓</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 5. АРХИВ ФОНДА ШОА (USC SHOAH FOUNDATION) И ЯД ВАШЕМ      -->
+    <!-- ======================================================= -->
+    <section id="shoah-section" data-atmosphere="shoah" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto border-t border-white/[0.07]">
+      <div class="max-w-3xl mb-10">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-indigo-300/80" data-i18n="archKicker">
+          Visual History Archive · Институт Фонда Шоа (Университет Южной Калифорнии) & Яд Вашем
+        </p>
+        <h2 class="mt-1 font-serif-cosmic text-3xl sm:text-4xl text-white" data-i18n="archTitle">
+          Архивные фонды и привязка свидетельств
+        </h2>
+        <p class="mt-3 text-sm text-white/65 leading-relaxed" data-i18n="archDesc">
+          Архив Фонда Шоа хранит видеосвидетельства очевидцев Холокоста. Ниже собраны архивные шифры ветви Спектор — Барштейн с прямым переходом к видеокарточкам на сайте и внешним реестрам.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div id="archive-usc-43507" class="rounded-2xl border border-white/12 bg-white/[0.02] p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-mono text-amber-300">USCINTERV_0043507 · VHA 45527</span>
+            <h3 class="mt-2 text-base font-medium text-white">Михаил Барштейн</h3>
+            <p class="mt-1 text-xs text-white/55">Кирьят-Ям, 14.07.1998 · Упоминание Евсея, Малки и Клары Спектор.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 flex flex-col gap-2 text-xs">
+            <button type="button" onclick="jumpToVideo('video-card-mikhail')" class="text-left text-amber-300 hover:text-amber-200">
+              ↑ К видеокарточке Михаила на сайте
+            </button>
+            <a href="https://www.jewishgen.org/search/usc-shoah-record.php?rec=USCINTERV_0043507" target="_blank" rel="noopener noreferrer"
+              class="text-white/60 hover:text-white">
+              Открыть реестр JewishGen ↗
+            </a>
+          </div>
+        </div>
+
+        <div id="archive-usc-35611" class="rounded-2xl border border-white/12 bg-white/[0.02] p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-mono text-amber-300">USCINTERV_0035611 · VHA 36832</span>
+            <h3 class="mt-2 text-base font-medium text-white">Владимир Барштейн</h3>
+            <p class="mt-1 text-xs text-white/55">Флорешты, 30.09.1997 · Индекс содержит тётю Klara Spektor.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 flex flex-col gap-2 text-xs">
+            <button type="button" onclick="jumpToVideo('video-card-vladimir')" class="text-left text-amber-300 hover:text-amber-200">
+              ↑ К видеокарточке Владимира на сайте
+            </button>
+            <a href="https://www.jewishgen.org/search/usc-shoah-record.php?rec=USCINTERV_0035611" target="_blank" rel="noopener noreferrer"
+              class="text-white/60 hover:text-white">
+              Открыть реестр JewishGen ↗
+            </a>
+          </div>
+        </div>
+
+        <div id="archive-wives" class="rounded-2xl border border-white/12 bg-white/[0.02] p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-mono text-indigo-300">VHA · Семья Барштейн</span>
+            <h3 class="mt-2 text-base font-medium text-white">Татьяна и Гитя Барштейн</h3>
+            <p class="mt-1 text-xs text-white/55">Свидетельства жён братьев (Цвокбенкель и Лейдерман) из Лучинца.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 flex flex-col gap-2 text-xs">
+            <button type="button" onclick="jumpToVideo('video-card-tatiana')" class="text-left text-white/80 hover:text-amber-200">
+              ↑ Видео Татьяны Цвокбенкель
+            </button>
+            <button type="button" onclick="jumpToVideo('video-card-gitya')" class="text-left text-white/80 hover:text-amber-200">
+              ↑ Видео Гити Лейдерман
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/12 bg-white/[0.02] p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-mono text-amber-300">YAD VASHEM · Зал Имён</span>
+            <h3 class="mt-2 text-base font-medium text-white">Листы показаний и память</h3>
+            <p class="mt-1 text-xs text-white/55">Записи о Минце Спектор-Барштейн и Фроиме Вольковиче Барштейне (1902–1941).</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 flex flex-col gap-2 text-xs">
+            <a href="https://collections.yadvashem.org/ru/names/14778608" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200">
+              Яд Вашем № 14778608 ↗
+            </a>
+            <a href="https://collections.yadvashem.org/ru/names/1219147" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200">
+              Яд Вашем № 1219147 ↗
+            </a>
+            <a href="https://www.jews-memorial.org/zal-imen/warrior/11792" target="_blank" rel="noopener noreferrer" class="text-white/75 hover:text-white">
+              🕯 Свеча памяти: Фроим Барштейн ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 6. КОЛОНКА РАССЛЕДОВАНИЯ И ЗАЦЕПОК                       -->
+    <!-- ======================================================= -->
+    <section id="investigation-section" data-atmosphere="investigation" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto border-t border-white/[0.07]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-cyan-300/80" data-i18n="invKicker">
+            Архивный поиск · Гипотезы и нити рода
+          </p>
+          <h2 class="mt-1 font-serif-cosmic text-3xl sm:text-4xl text-white" data-i18n="invTitle">
+            Колонка расследования и зацепок
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" onclick="filterClues('all')" data-clue-filter="all"
+            class="clue-filter-btn px-3.5 py-1.5 rounded-full border border-cyan-400/50 bg-cyan-500/15 text-cyan-200 transition">Все</button>
+          <button type="button" onclick="filterClues('search')" data-clue-filter="search"
+            class="clue-filter-btn px-3.5 py-1.5 rounded-full border border-white/15 text-white/65 hover:text-white transition">В поиске</button>
+          <button type="button" onclick="filterClues('archive')" data-clue-filter="archive"
+            class="clue-filter-btn px-3.5 py-1.5 rounded-full border border-white/15 text-white/65 hover:text-white transition">Проверка архива</button>
+          <button type="button" onclick="filterClues('confirmed')" data-clue-filter="confirmed"
+            class="clue-filter-btn px-3.5 py-1.5 rounded-full border border-white/15 text-white/65 hover:text-white transition">Подтверждено</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-4" id="clues-list"></div>
+
+        <div class="space-y-6">
+          <form id="add-clue-form" class="rounded-2xl border border-white/12 bg-white/[0.02] p-5 space-y-3">
+            <h3 class="text-sm font-medium uppercase tracking-wider text-cyan-200" data-i18n="addClueTitle">Добавить новую зацепку</h3>
+            <input type="text" id="clue-title-input" required placeholder="Заголовок (напр. Метрика Лучинца 1916)"
+              class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-cyan-400/60" />
+            <select id="clue-status-input"
+              class="w-full px-3.5 py-2 rounded-xl bg-[#070b14] border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400/60">
+              <option value="search">Статус: В поиске</option>
+              <option value="archive">Статус: Проверка архива</option>
+              <option value="confirmed">Статус: Подтверждено</option>
+            </select>
+            <textarea id="clue-desc-input" rows="2" required placeholder="Детали, имена, локация..."
+              class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-cyan-400/60"></textarea>
+            <button type="submit"
+              class="w-full py-2.5 rounded-xl border border-cyan-400/40 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-100 text-xs uppercase tracking-widest transition">
+              Зафиксировать зацепку
+            </button>
+          </form>
+
+          <div class="rounded-2xl border border-white/12 bg-white/[0.02] p-5">
+            <h3 class="text-xs font-medium uppercase tracking-widest text-white/55 mb-3">Базы архивного поиска</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <a href="https://www.jewishgen.org/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/15 hover:border-cyan-400/50 text-white/80 hover:text-white transition">JewishGen ↗</a>
+              <a href="https://vha.usc.edu/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/15 hover:border-cyan-400/50 text-white/80 hover:text-white transition">USC Shoah VHA ↗</a>
+              <a href="https://collections.yadvashem.org/ru/names" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/15 hover:border-cyan-400/50 text-white/80 hover:text-white transition">Яд Вашем ↗</a>
+              <a href="https://pamyat-naroda.ru/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/15 hover:border-cyan-400/50 text-white/80 hover:text-white transition">Память народа ↗</a>
+              <a href="https://davio.gov.ua/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/15 hover:border-cyan-400/50 text-white/80 hover:text-white transition">ДАВіО (Винница) ↗</a>
+              <a href="https://www.familysearch.org/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/15 hover:border-cyan-400/50 text-white/80 hover:text-white transition">FamilySearch ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 7. ФОТОТЕКА, СВЕЧА ПАМЯТИ, МУЗЫКА И КОНТАКТЫ            -->
+    <!-- ======================================================= -->
+    <section id="gallery-section" data-atmosphere="memory" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto border-t border-white/[0.07]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.28em] text-amber-300/80">Визуальная летопись</p>
+            <h2 class="mt-1 font-serif-cosmic text-3xl text-white">Фототека поколений</h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="photo-slots"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-2xl border border-amber-500/25 bg-gradient-to-b from-amber-500/[0.06] to-transparent p-5 flex items-center gap-4">
+            <div class="w-12 h-14 flex flex-col items-center justify-end shrink-0">
+              <div class="w-3 h-5 rounded-full bg-gradient-to-t from-amber-500 via-yellow-300 to-white shadow-[0_0_18px_#ff8c3b] candle-flame"></div>
+              <div class="w-4 h-7 rounded-t bg-amber-100/85 mt-0.5"></div>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-amber-300">Свеча памяти</p>
+              <p class="text-sm font-medium text-white mt-0.5">Фроим Волькович Барштейн (1902–1941)</p>
+              <a href="https://www.jews-memorial.org/zal-imen/warrior/11792" target="_blank" rel="noopener noreferrer"
+                class="inline-block mt-1.5 text-xs text-amber-300 hover:text-amber-200 underline underline-offset-4">
+                Зажечь свечу в Зале Имён ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/12 bg-white/[0.02] p-5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs uppercase tracking-widest text-white/60">Мелодии поколений</p>
+              <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer"
+                class="text-xs text-amber-300 hover:text-amber-200 transition">Apple Music ↗</a>
+            </div>
+            <ul class="mt-3 space-y-2 text-xs text-white/80">
+              <li class="flex justify-between py-1.5 border-b border-white/[0.06]">
+                <span>Тум-балалайка · Клезмер Подолья</span>
+                <span class="text-white/40">Лучинец</span>
+              </li>
+              <li class="flex justify-between py-1.5 border-b border-white/[0.06]">
+                <span>А Идише Маме</span>
+                <span class="text-white/40">Память сестёр</span>
+              </li>
+              <li class="flex justify-between py-1.5">
+                <span>Золотой Иерусалим (Yerushalayim Shel Zahav)</span>
+                <span class="text-white/40">Кирьят-Ям · 1995</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- 8. СВОРАЧИВАЕМЫЕ КОММЕНТАРИИ И ЗАМЕТКИ (С УДАЛЕНИЕМ)   -->
+      <!-- ===================================================== -->
+      <div class="mt-14 pt-8 border-t border-white/10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <button id="toggle-comments-btn" type="button" onclick="toggleCommentsDrawer()"
+            class="px-5 py-2.5 rounded-full border border-white/20 hover:border-amber-400/50 bg-white/[0.03] text-xs uppercase tracking-widest text-white/90 flex items-center gap-2.5 transition">
+            <span>💬</span>
+            <span id="comments-toggle-label">Комментарии и заметки (2) — Развернуть</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="text-white/50 hidden sm:inline">Передать фото или запросить пароль:</span>
+            <a href="https://t.me/thevao" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2 rounded-full border border-white/15 hover:border-sky-400/50 text-white/85 hover:text-sky-200 transition">
+              Telegram @thevao ↗
+            </a>
+            <a href="mailto:andrii.vykovych@gmail.com"
+              class="px-4 py-2 rounded-full border border-white/15 hover:border-amber-400/50 text-white/85 hover:text-amber-200 transition">
+              andrii.vykovych@gmail.com ↗
+            </a>
+          </div>
+        </div>
+
+        <div id="comments-drawer" class="hidden mt-6 rounded-2xl border border-white/12 bg-white/[0.02] p-5 sm:p-6">
+          <form id="comment-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6">
+            <input type="text" id="comment-author" required placeholder="Ваше имя"
+              class="px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amber-400/60" />
+            <input type="text" id="comment-target" placeholder="К кому относится (напр. Клара)"
+              class="px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amber-400/60" />
+            <input type="text" id="comment-text" required placeholder="Заметка или уточнение..."
+              class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amber-400/60" />
+            <div class="sm:col-span-4 flex justify-end">
+              <button type="submit"
+                class="px-5 py-2 rounded-full border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs uppercase tracking-widest transition">
+                Добавить запись
+              </button>
+            </div>
+          </form>
+
+          <div id="comments-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/[0.06] py-6 px-4 text-center text-[11px] text-white/40 tracking-widest uppercase">
+    Космос Рода · Викович — Спектор · Лучинец — Шаргород — Яворов — Кирьят-Ям
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ ЧЕЛОВЕКА (С РОДСТВЕННЫМИ СВЯЗЯМИ)  -->
+  <!-- ========================================================= -->
+  <div id="person-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-xl rounded-2xl border border-white/15 bg-[#070711] p-6 sm:p-8 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <button type="button" onclick="closePersonModal()"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full border border-white/15 text-white/60 hover:text-white flex items-center justify-center">
+        ✕
+      </button>
+      <div id="person-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛЬНОЕ ОКНО ПАРОЛЯ ДЛЯ ЖИВЫХ ВЕТВЕЙ (19690906)         -->
+  <!-- ========================================================= -->
+  <div id="password-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-sm rounded-2xl border border-white/20 bg-[#080814] p-6 text-center">
+      <button type="button" onclick="closePasswordModal()"
+        class="absolute top-3 right-3 w-8 h-8 rounded-full text-white/50 hover:text-white">✕</button>
+      <div class="w-3 h-3 rounded-full star-node-white mx-auto mb-3"></div>
+      <h3 class="font-serif-cosmic text-2xl text-white">Защита живых ветвей</h3>
+      <p class="mt-1.5 text-xs text-white/60">Введите семейный код доступа, чтобы открыть ныне живущих родственников.</p>
+      <form id="password-form" class="mt-4 space-y-3">
+        <input type="password" id="living-password-input" inputmode="numeric" placeholder="••••••••"
+          class="w-full text-center tracking-[0.3em] px-4 py-2.5 rounded-xl bg-black/50 border border-white/20 text-white focus:outline-none focus:border-white" />
+        <p id="password-error" class="text-xs text-amber-400 hidden">Неверный код доступа</p>
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-white text-black font-medium text-xs uppercase tracking-widest hover:bg-white/90 transition">
+          Подтвердить
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Тост-уведомление -->
+  <div id="toast-box"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full border border-white/20 bg-[#0b0b18]/95 text-xs text-white/90 shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+  </div>
+
+  <script>
+    // ===========================================================
+    // 1. ПЕРЕВОДЫ (RU, UK, EN, HE + RTL)
+    // ===========================================================
+    const I18N = {
+      ru: {
+        skip: 'Пропустить',
+        virgoLabel: 'Созвездие Девы · 09.09.2003',
+        virgoTap: 'Нажмите на созвездие, чтобы услышать голос рода',
+        mLine1: 'Наш род. Наша сила. Наши корни. Наше будущее.',
+        mLine2: 'В каждой клетке нашей крови живёт та самая звёздная пыль и редкие молекулы, из которых рождались далёкие звёзды —',
+        mLine3: 'память поколений, соединяющая прошлое и вечность.',
+        enterBtn: 'Войти в космос рода',
+        brand: 'Космос Рода · Викович — Спектор',
+        navTree: 'Ветвь Спектор',
+        navVideos: 'Свидетельства',
+        navArchive: 'Архив Шоа',
+        navSearch: 'Расследование',
+        navMemory: 'Память',
+        heroOriginLabel: 'Точка отсчёта · Созвездие Девы',
+        heroTitle: 'Викович Андрей Николаевич',
+        legendDeparted: 'Ушедшие (память поколений)',
+        legendLiving: 'Живые родственники',
+        unlockLiving: 'Открыть живые ветви',
+        lockLiving: 'Скрыть живые ветви',
+        spektorKicker: 'Еврейская линия · Лучинец — Шаргород — Громовка',
+        spektorTitle: 'Древо рода Спектор — Барштейн — Боднар',
+        tabTree: 'Древо поколений',
+        tabStories: 'Истории рода (6)',
+        vidKicker: 'Устная история · 1997–1998 · Кирьят-Ям и Флорешты',
+        vidTitle: 'Видеосвидетельства ветви Барштейн',
+        archKicker: 'Visual History Archive · Институт Фонда Шоа (USC) & Яд Вашем',
+        archTitle: 'Архивные фонды и привязка свидетельств',
+        archDesc: 'Архив Фонда Шоа хранит видеосвидетельства очевидцев Холокоста. Ниже собраны архивные шифры ветви Спектор — Барштейн с прямым переходом к видеокарточкам на сайте и внешним реестрам.',
+        invKicker: 'Архивный поиск · Гипотезы и нити рода',
+        invTitle: 'Колонка расследования и зацепок',
+        addClueTitle: 'Добавить новую зацепку',
+        branchInDev: 'Эта галактическая ветвь рода находится в стадии архивного исследования'
+      },
+      uk: {
+        skip: 'Пропустити',
+        virgoLabel: 'Сузір’я Діви · 09.09.2003',
+        virgoTap: 'Натисніть на сузір’я, щоб почути голос роду',
+        mLine1: 'Наш рід. Наша сила. Наше коріння. Наше майбутнє.',
+        mLine2: 'У кожній клітині нашої крові живе той самий зоряний пил і рідкісні молекули, з яких народжувалися далекі зорі —',
+        mLine3: 'пам’ять поколінь, що поєднує минуле і вічність.',
+        enterBtn: 'Увійти в космос роду',
+        brand: 'Космос Роду · Вікович — Спектор',
+        navTree: 'Гілка Спектор',
+        navVideos: 'Свідчення',
+        navArchive: 'Архів Шоа',
+        navSearch: 'Розслідування',
+        navMemory: 'Пам’ять',
+        heroOriginLabel: 'Точка відліку · Сузір’я Діви',
+        heroTitle: 'Вікович Андрій Миколайович',
+        legendDeparted: 'Ті, хто відійшов (пам’ять поколінь)',
+        legendLiving: 'Живі родичі',
+        unlockLiving: 'Відкрити живі гілки',
+        lockLiving: 'Приховати живі гілки',
+        spektorKicker: 'Єврейська лінія · Лучинець — Шаргород — Громівка',
+        spektorTitle: 'Дерево роду Спектор — Барштейн — Боднар',
+        tabTree: 'Дерево поколінь',
+        tabStories: 'Історії роду (6)',
+        vidKicker: 'Усна історія · 1997–1998 · Кір’ят-Ям та Флорешти',
+        vidTitle: 'Відеосвідчення гілки Барштейн',
+        archKicker: 'Visual History Archive · Інститут Фонду Шоа (USC) & Яд Вашем',
+        archTitle: 'Архівні фонди та прив’язка свідчень',
+        archDesc: 'Архів Фонду Шоа зберігає відеосвідчення очевидців Голокосту. Нижче зібрані архівні шифри гілки Спектор — Барштейн із прямим переходом до відеокарток на сайті та зовнішніх реєстрів.',
+        invKicker: 'Архівний пошук · Гіпотези та нитки роду',
+        invTitle: 'Колонка розслідування та зачіпок',
+        addClueTitle: 'Додати нову зачіпку',
+        branchInDev: 'Ця галактична гілка роду перебуває на стадії архівного дослідження'
+      },
+      en: {
+        skip: 'Skip',
+        virgoLabel: 'Virgo Constellation · 09.09.2003',
+        virgoTap: 'Tap the constellation to awaken the voice of lineage',
+        mLine1: 'Our lineage. Our strength. Our roots. Our future.',
+        mLine2: 'Within every cell of our blood lives the very stardust and rare molecules from which distant stars were born —',
+        mLine3: 'the memory of generations uniting the past and eternity.',
+        enterBtn: 'Enter the Cosmos of Lineage',
+        brand: 'Cosmos of Lineage · Vykovych — Spektor',
+        navTree: 'Spektor Branch',
+        navVideos: 'Testimonies',
+        navArchive: 'Shoah Archive',
+        navSearch: 'Investigation',
+        navMemory: 'Memory',
+        heroOriginLabel: 'Origin Point · Virgo Constellation',
+        heroTitle: 'Andrii Mykolaiovych Vykovych',
+        legendDeparted: 'Departed (Memory of Generations)',
+        legendLiving: 'Living Relatives',
+        unlockLiving: 'Unlock Living Branches',
+        lockLiving: 'Hide Living Branches',
+        spektorKicker: 'Jewish Lineage · Luchynets — Sharhorod — Hromivka',
+        spektorTitle: 'Family Tree of Spektor — Barshtein — Bodnar',
+        tabTree: 'Generations Tree',
+        tabStories: 'Family Stories (6)',
+        vidKicker: 'Oral History · 1997–1998 · Kiryat Yam & Florești',
+        vidTitle: 'Video Testimonies of the Barshtein Branch',
+        archKicker: 'Visual History Archive · USC Shoah Foundation & Yad Vashem',
+        archTitle: 'Archival Records & Testimony Links',
+        archDesc: 'The USC Shoah Foundation preserves audiovisual testimonies of Holocaust survivors. Below are the archival records of the Spektor–Barshtein lineage linked directly to the video cards above.',
+        invKicker: 'Genealogical Search · Hypotheses & Leads',
+        invTitle: 'Investigation & Leads Column',
+        addClueTitle: 'Add New Lead',
+        branchInDev: 'This galactic branch is currently under archival research'
+      },
+      he: {
+        skip: 'דלג',
+        virgoLabel: 'מזל בתולה · 09.09.2003',
+        virgoTap: 'לחצו על קבוצת הכוכבים כדי לשמוע את קול השושלת',
+        mLine1: 'השושלת שלנו. הכוח שלנו. השורשים שלנו. העתיד שלנו.',
+        mLine2: 'בכל תא בדם שלנו חי אותו אבק כוכבים ומולקולות נדירות שמהן נולדו כוכבים רחוקים —',
+        mLine3: 'זיכרון הדורות המחבר בין העבר לנצח.',
+        enterBtn: 'כניסה לקוסמוס המשפחתי',
+        brand: 'קוסמוס השושלת · ויקוביץ׳ — ספקטור',
+        navTree: 'ענף ספקטור',
+        navVideos: 'עדויות',
+        navArchive: 'ארכיון השואה',
+        navSearch: 'חקירה',
+        navMemory: 'זיכרון',
+        heroOriginLabel: 'נקודת המוצא · מזל בתולה',
+        heroTitle: 'אנדריי ויקוביץ׳',
+        legendDeparted: 'נפטרו (זיכרון הדורות)',
+        legendLiving: 'קרובים חיים',
+        unlockLiving: 'הצג ענפים חיים',
+        lockLiving: 'הסתר ענפים חיים',
+        spektorKicker: 'השושלת היהודית · לוצ׳ינץ — שרגורוד — גרומובקה',
+        spektorTitle: 'עץ המשפחה ספקטור — ברשטיין — בודנר',
+        tabTree: 'עץ הדורות',
+        tabStories: 'סיפורי המשפחה (6)',
+        vidKicker: 'היסטוריה בעל פה · 1997–1998 · קריית ים ופלורשט',
+        vidTitle: 'עדויות וידאו של משפחת ברשטיין',
+        archKicker: 'Visual History Archive · קרן השואה USC ויד ושם',
+        archTitle: 'ארכיונים וקישורי עדויות',
+        archDesc: 'ארכיון קרן השואה משמר עדויות וידאו של ניצולי שואה. להלן כרטיסי הארכיון של משפחת ספקטור-ברשטיין המקושרים לעדויות באתר.',
+        invKicker: 'מחקר גנאלוגי · השערות וקצות חוט',
+        invTitle: 'מדור החקירה וקצות החוט',
+        addClueTitle: 'הוסף קצה חוט חדש',
+        branchInDev: 'ענף גלקטי זה נמצא כעת במחקר ארכיוני'
+      }
+    };
+
+    let currentLang = 'ru';
+    let livingUnlocked = false;
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ru[key] || key;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.className = active
+          ? 'lang-btn px-2 py-1 rounded-full transition font-medium bg-white/15 text-white'
+          : 'lang-btn px-2 py-1 rounded-full transition text-white/55 hover:text-white';
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+
+      const lockText = document.getElementById('lock-btn-text');
+      if (lockText) lockText.textContent = livingUnlocked ? t('lockLiving') : t('unlockLiving');
+
+      updateHebrewDates();
+      buildGenealogyTree();
+    }
+
+    // ===========================================================
+    // 2. ЕВРЕЙСКИЙ КАЛЕНДАРЬ (Intl.DateTimeFormat hebrew)
+    // ===========================================================
+    function formatHebrewDate(isoDate) {
+      if (!isoDate) return '';
+      try {
+        const d = new Date(isoDate + 'T12:00:00Z');
+        if (isNaN(d.getTime())) return '';
+        const locale = currentLang === 'he' ? 'he-IL-u-ca-hebrew' : `${currentLang}-u-ca-hebrew`;
+        return new Intl.DateTimeFormat(locale, {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(d);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function updateHebrewDates() {
+      const heroHeb = document.getElementById('hero-hebrew-date');
+      if (heroHeb) heroHeb.textContent = formatHebrewDate('2003-09-09');
+    }
+
+    // ===========================================================
+    // 3. ДАННЫЕ ЛЮДЕЙ ДЛЯ ГРАФОВОГО ДРЕВА ПОКОЛЕНИЙ (ИЗ GEMINI-CODE)
+    // ===========================================================
+    const TREE_PEOPLE = [
+      {
+        id: 'evsey', gen: 0, living: false,
+        name: 'Евсей (Овсей / Ишия) Спектор', shortName: 'Евсей',
+        dates: '1871 – 1947', location: 'м. Лучинец, Винницкая обл.',
+        role: 'Прапрадедушка · Поколение 0',
+        parents: [], spouse: 'malka',
+        summary: 'Уроженец м. Лучинец, первый председатель еврейского колхоза «Арбетерг Айншафт» с 1930 г.; умер в 1947 г. во время голодовки.',
+        story: 'В довоенном Лучинце Евсей Спектор возглавлял первый еврейский колхоз. Пережил оккупацию и гетто, но не пережил тяжёлый послевоенный голод 1947 года.'
+      },
+      {
+        id: 'malka', gen: 0, living: false,
+        name: 'Малка (Молка) Спектор (Калихман / Бурохович)', shortName: 'Малка',
+        dates: '1875 – октябрь 1952', location: 'Шаргород — Лучинец',
+        role: 'Прапрабабушка · Поколение 0',
+        parents: [], spouse: 'evsei',
+        summary: 'Уроженка Шаргорода; пережила мужа и голод 1947 г., похоронена на еврейском кладбище в Лучинце.',
+        story: 'Мать пятерых детей (Фрейды, Минци, Ойвида, Айзика и Клары). Выстояла в годы оккупации и голодовки 1947 года.'
+      },
+      {
+        id: 'freida', gen: 1, living: false,
+        name: 'Фрейда (Фрида) Евсеевна Спектор', shortName: 'Фрейда',
+        dates: 'Лучинец — Шаргород', location: 'г. Шаргород, Винницкая обл.',
+        role: 'Сестра прабабушки · Поколение I',
+        parents: ['evsey', 'malka'], spouse: null,
+        summary: 'Проживала в г. Шаргород Винницкой области. Сын — Владимир (род. ок. 1937–1938).',
+        story: 'Одна из пятерых детей Евсея и Малки Спектор. Жила в Шаргороде, воспитывала сына Владимира.'
+      },
+      {
+        id: 'mintsya', gen: 1, living: false,
+        name: 'Минця (Минца) Евсеевна Барштейн (Спектор)', shortName: 'Минця',
+        dates: '05.03.1906 – 31.10.1977', exactBirth: '1906-03-05', exactDeath: '1977-10-31',
+        location: 'с. Лучинец (еврейское кладбище)',
+        role: 'Старшая сестра прабабушки · Поколение I',
+        parents: ['evsey', 'malka'], spouse: 'froim',
+        summary: 'Одна спасла троих сыновей в лучинецком гетто, пережила тиф. Похоронена на еврейском кладбище в Лучинце рядом с сестрой Кларой.',
+        story: 'Пережила оккупацию, колхозную конюшню, тиф и потерю мужа Фроима на фронте. Подняла сыновей Михаила, Владимира и Семёна.',
+        memorialUrl: 'https://www.jews-memorial.org/zal-imen/warrior/11792',
+        memorialLabel: '🕯 Свеча памяти: муж Фроим Барштейн (1902–1941)'
+      },
+      {
+        id: 'froim', gen: 1, living: false,
+        name: 'Фроим (Фройка / Фёдор) Волькович Барштейн', shortName: 'Фроим',
+        dates: '1902 – август 1941', location: 'Лучинец · Фронт',
+        role: 'Супруг Минци Спектор · Поколение I',
+        parents: [], spouse: 'mintsya',
+        summary: 'Красноармеец 539-го артполка 11-й стрелковой дивизии. Призван в июне 1941 г., пропал без вести в августе 1941 г.',
+        story: 'Ушёл на фронт в июне 1941 года, пропал без вести в августе 1941 года. Увековечен в Зале Имён и листах Яд Вашем.',
+        memorialUrl: 'https://www.jews-memorial.org/zal-imen/warrior/11792',
+        memorialLabel: '🕯 Зажечь свечу памяти в Зале Имён (№ 11792)'
+      },
+      {
+        id: 'oivid', gen: 1, living: false,
+        name: 'Ойвид (Авдей) Евсеевич Спектор', shortName: 'Ойвид',
+        dates: 'ок. 1910 – 1981', location: 'Подолия · Могилёв-Подольский',
+        role: 'Брат прабабушки · Поколение I',
+        parents: ['evsey', 'malka'], spouse: null,
+        summary: 'Один из двух сыновей Евсея и Малки. Сын Владимир проживал в г. Могилёв-Подольский.',
+        story: 'По семейным воспоминаниям, после разрыва с первой супругой-еврейкой был исключён из общины.'
+      },
+      {
+        id: 'aizik', gen: 1, living: false,
+        name: 'Айзик (Аркадий) Евсеевич Спектор', shortName: 'Айзик',
+        dates: 'ок. 1912 – 1972', location: 'Лучинец → Москва',
+        role: 'Брат прабабушки · Поколение I',
+        parents: ['evsey', 'malka'], spouse: null,
+        summary: 'После войны жил в Москве (ул. 3-я Прядильная, д. 3). Дети: старшая дочь и сын Анатолий (род. ок. 1948).',
+        story: 'После Второй мировой войны жил в Москве; линия его потомков исследуется в разделе зацепок.'
+      },
+      {
+        id: 'klara', gen: 1, living: false,
+        name: 'Клара (Хайка) Евсеевна Боднар (Спектор)', shortName: 'Клара',
+        dates: '15.10.1915 – 25.11.1971', exactBirth: '1915-10-15', exactDeath: '1971-11-25',
+        location: 'Громовка — Володиивцы — Лучинец',
+        role: 'Прабабушка · Поколение I',
+        parents: ['evsey', 'malka'], spouse: 'ivan',
+        summary: 'Учительница начальной школы в с. Громовка. Похоронена на еврейском кладбище в с. Лучинец рядом с сестрой Минцей.',
+        story: 'Младшая дочь Евсея и Малки Спектор. Преподавала в начальной школе с. Громовка вместе с мужем Иваном Боднаром.'
+      },
+      {
+        id: 'ivan', gen: 1, living: false,
+        name: 'Иван Михайлович Боднар', shortName: 'Иван',
+        dates: 'род. 1918', location: 'с. Громівка — с. Володиивцы',
+        role: 'Прадедушка · Поколение I',
+        parents: [], spouse: 'klara',
+        summary: 'Учитель начальной школы в с. Громовка, муж Клары Спектор, отец Валентины и Анатолия. Похоронен в с. Володиивцы.',
+        story: 'Работал учителем начальной школы в с. Громовка Копайгородского района.'
+      },
+      {
+        id: 'mikhail', gen: 2, living: false,
+        name: 'Михаил (Мейлых / Муня) Фёдорович Барштейн', shortName: 'Михаил',
+        dates: '24.09.1927 – 2012', exactBirth: '1927-09-24',
+        location: 'Лучинец → Бельцы → Кирьят-Ям',
+        role: 'Сын Минци и Фроима · Поколение II',
+        parents: ['froim', 'mintsya'], spouse: 'tatyana',
+        summary: 'Пережил оккупацию, 14.07.1998 дал видеоинтервью Фонду Шоа в Кирьят-Яме (репатриация 23.03.1995).',
+        story: 'Ветврач, в годы облав прятался у памятника Когана на еврейском кладбище. Оставил подробное свидетельство USCINTERV_0043507.'
+      },
+      {
+        id: 'tatyana', gen: 2, living: false,
+        name: 'Татьяна (Туня) Мордковна Цвокбенкель', shortName: 'Татьяна',
+        dates: 'род. 27.08.1929', exactBirth: '1929-08-27',
+        location: 'Лучинец → Бельцы → Кирьят-Ям',
+        role: 'Супруга Михаила Барштейна · Поколение II',
+        parents: [], spouse: 'mikhail',
+        summary: 'Провизор, супруга Михаила Барштейна (брак с 1953 г.), участница видеоинтервью 1998 г. в Кирьят-Яме.',
+        story: 'Рассказала о попытке эвакуации к Умани, жизни в гетто, освобождении 23 марта 1944 г. и семье в Израиле.'
+      },
+      {
+        id: 'vladimir_b', gen: 2, living: false,
+        name: 'Владимир (Велвл) Фёдорович Барштейн', shortName: 'Владимир',
+        dates: '03.10.1935 – 1998', exactBirth: '1935-10-03',
+        location: 'Лучинец → Флорешты → Бельцы',
+        role: 'Сын Минци и Фроима · Поколение II',
+        parents: ['froim', 'mintsya'], spouse: 'gitya',
+        summary: 'Пережил гетто Лучинца ребёнком, жил в Молдове, 30.09.1997 записал свидетельство USCINTERV_0035611.',
+        story: 'В интервью 1997 года сохранил память о детстве, колхозной конюшне и родственниках Спектор.'
+      },
+      {
+        id: 'gitya', gen: 2, living: false,
+        name: 'Гитя Мотелевна Лейдерман', shortName: 'Гитя',
+        dates: 'род. 04.02.1937', exactBirth: '1937-02-04',
+        location: 'Лучинец → Флорешты',
+        role: 'Супруга Владимира Барштейна · Поколение II',
+        parents: [], spouse: 'vladimir_b',
+        summary: 'Экономист, супруга Владимира Барштейна; в 1997 г. во Флорештах дала свидетельство о спасении в гетто.',
+        story: 'Вспомнила о помощи соседа-священника, работе матери при светильнике «канцл» и спасении брата Исака.'
+      },
+      {
+        id: 'semyon', gen: 2, living: false,
+        name: 'Семён (Сёма) Фёдорович Барштейн', shortName: 'Семён',
+        dates: '1941 – 1989',
+        location: 'Лучинец → Бельцы',
+        role: 'Младший сын Минци и Фроима · Поколение II',
+        parents: ['froim', 'mintsya'], spouse: null,
+        summary: 'Младший из трёх братьев Барштейн, родился в 1941 г., похоронен в г. Бельцы.',
+        story: 'Выжил в гетто благодаря матери Минце и старшим братьям.'
+      },
+      {
+        id: 'valentyna', gen: 2, living: true,
+        name: 'Валентина Ивановна Боднар (Викович)', shortName: 'Валентина',
+        dates: 'род. 03.04.1940', exactBirth: '1940-04-03',
+        location: 'с. Громовка — Яворов',
+        role: 'Бабушка · Поколение II (Живая линия)',
+        parents: ['klara', 'ivan'], spouse: 'grigoriy',
+        summary: 'Дочь Клары Спектор и Ивана Боднара, родилась 03.04.1940 в с. Громовка (актовая запись № 11).',
+        story: 'Сохранила устные воспоминания о матери Кларе Спектор и семейной истории.'
+      },
+      {
+        id: 'grigoriy', gen: 2, living: false,
+        name: 'Григорий Викович', shortName: 'Григорий',
+        dates: 'Яворов', location: 'Яворов',
+        role: 'Дедушка · Поколение II',
+        parents: [], spouse: 'valentyna',
+        summary: 'Супруг Валентины Ивановны Боднар, отец Николая Григорьевича Виковича.',
+        story: 'Линия Викович по отцовской стороне.'
+      },
+      {
+        id: 'anatoliy_b', gen: 2, living: true,
+        name: 'Анатолий Иванович Боднар', shortName: 'Анатолий',
+        dates: 'род. 03.02.1948', exactBirth: '1948-02-03',
+        location: 'Винницкая обл.',
+        role: 'Брат бабушки · Поколение II (Живая линия)',
+        parents: ['klara', 'ivan'], spouse: null,
+        summary: 'Сын Клары Спектор и Ивана Боднара, родной брат Валентины Ивановны.',
+        story: 'Родился в 1948 году в семье учителей Боднар-Спектор.'
+      },
+      {
+        id: 'maya', gen: 3, living: true,
+        name: 'Мая Михайловна Розенблит (Барштейн)', shortName: 'Мая',
+        dates: 'род. 05.11.1954', exactBirth: '1954-11-05',
+        location: 'Лучинец → Израиль',
+        role: 'Дочь Михаила и Татьяны · Поколение III (Живая линия)',
+        parents: ['mikhail', 'tatyana'], spouse: null,
+        summary: 'Репатриировалась в Израиль 1 марта 1995 г.; дети Игорь (1981) и Лариса (1984).',
+        story: 'Продолжение линии Михаила и Татьяны Барштейн в Израиле.'
+      },
+      {
+        id: 'fedor_b', gen: 3, living: true,
+        name: 'Фёдор Владимирович Барштейн', shortName: 'Фёдор',
+        dates: 'род. 1960',
+        location: 'Молдова → Германия',
+        role: 'Сын Владимира и Гити · Поколение III (Живая линия)',
+        parents: ['vladimir_b', 'gitya'], spouse: null,
+        summary: 'Старший сын Владимира и Гити Барштейн; супруга Неля, дочь Элина.',
+        story: 'Продолжение линии Владимира и Гити Барштейн.'
+      },
+      {
+        id: 'zinoviy', gen: 3, living: true,
+        name: 'Зиновий (Зёма) Владимирович Барштейн', shortName: 'Зиновий',
+        dates: 'род. 1963',
+        location: 'Молдова',
+        role: 'Сын Владимира и Гити · Поколение III (Живая линия)',
+        parents: ['vladimir_b', 'gitya'], spouse: null,
+        summary: 'Младший сын Владимира и Гити Барштейн.',
+        story: 'Продолжение ветви Владимира и Гити.'
+      },
+      {
+        id: 'nikolay', gen: 3, living: true,
+        name: 'Николай Григорьевич Викович', shortName: 'Николай',
+        dates: 'г. Яворов, Львовская обл.',
+        location: 'г. Яворов, Львовская обл.',
+        role: 'Отец составителя · Поколение III (Живая линия)',
+        parents: ['grigoriy', 'valentyna'], spouse: null,
+        summary: 'Сын Валентины Ивановны Боднар и Григория Виковича, отец Андрея Виковича.',
+        story: 'Связующее звено между ветвями Викович, Боднар и Спектор.'
+      },
+      {
+        id: 'andrii', gen: 4, living: true,
+        name: 'Андрей Николаевич Викович', shortName: 'Андрей',
+        dates: 'род. 09.09.2003', exactBirth: '2003-09-09',
+        location: 'Яворов — Киев — Кишинёв',
+        role: 'Составитель · Поколение IV (Созвездие Девы)',
+        parents: ['nikolay'], spouse: null,
+        summary: 'Составитель космоса рода, родился 9 сентября 2003 года под созвездием Девы.',
+        story: 'Исследует архивы, свидетельства и семейную память ветвей рода.'
+      }
+    ];
+
+    const FAMILY_STORIES = [
+      {
+        num: '01',
+        title: 'Две сестры рядом в Лучинце',
+        place: 'Еврейское кладбище · с. Лучинец',
+        text: 'Старшая сестра Минця (1906–1977) и младшая Клара (1915–1971) похоронены рядом на еврейском кладбище в с. Лучинец.'
+      },
+      {
+        num: '02',
+        title: 'Председатель колхоза и голод 1947 года',
+        place: 'Лучинец · 1930–1947',
+        text: 'Евсей Спектор возглавлял первый еврейский колхоз в Лучинце, пережил оккупацию, но не пережил послевоенный голод 1947 года.'
+      },
+      {
+        num: '03',
+        title: 'Пропавший без вести в августе 1941-го',
+        place: '539-й артполк · Фронт',
+        text: 'Фроим Барштейн ушёл на фронт в июне 1941-го и пропал без вести в августе 1941-го, оставив Минцю с тремя сыновьями.'
+      },
+      {
+        num: '04',
+        title: 'Учителя из Громовки',
+        place: 'с. Громовка · 1940',
+        text: 'Клара Спектор и Иван Боднар преподавали в начальной школе с. Громовка; в апреле 1940 г. там родилась Валентина.'
+      },
+      {
+        num: '05',
+        title: 'Память и семейные связи',
+        place: 'Подолия — Львов',
+        text: 'В семье бережно сохраняют предания, документы и связи между поколениями.'
+      },
+      {
+        num: '06',
+        title: 'Голоса из Кирьят-Яма и Флорешт',
+        place: 'USC Shoah Foundation · 1997–1998',
+        text: 'В 1997–1998 гг. Владимир и Михаил Барштейны записали видеосвидетельства о выживании в гетто и семье Спектор.'
+      }
+    ];
+
+    function findTreePerson(id) {
+      return TREE_PEOPLE.find(p => p.id === id);
+    }
+
+    function visibleTreePeople() {
+      return TREE_PEOPLE.filter(p => !p.living || livingUnlocked);
+    }
+
+    // ===========================================================
+    // 4. ПОСТРОЕНИЕ SVG-ДРЕВА ПОКОЛЕНИЙ (ЛОГИКА ИЗ GEMINI-CODE)
+    // ===========================================================
+    function buildGenealogyTree() {
+      const box = document.getElementById('genealogy-tree-box');
+      if (!box) return;
+
+      const list = visibleTreePeople();
+      const gens = [...new Set(list.map(p => p.gen))].sort((a, b) => a - b);
+      const rows = gens.map(gn => list.filter(p => p.gen === gn));
+      const maxN = Math.max(...rows.map(r => r.length), 1);
+
+      const W = Math.max(940, maxN * 155);
+      const RH = 152;
+      const H = rows.length * RH + 44;
+      const pos = {};
+
+      rows.forEach((r, ri) => {
+        r.forEach((p, i) => {
+          let x = ((i + 1) * W) / (r.length + 1);
+          if (currentLang === 'he') x = W - x;
+          pos[p.id] = { x, y: 52 + ri * RH };
+        });
+      });
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Древо поколений рода">`;
+
+      // Линии родитель -> ребёнок
+      list.forEach(child => {
+        (child.parents || []).forEach(pid => {
+          const a = pos[pid];
+          const b = pos[child.id];
+          if (!a || !b) return;
+          const midY = (a.y + b.y) / 2;
+          const edgeCls = child.living ? 'tree-edge live-edge' : 'tree-edge';
+          svg += `<path class="${edgeCls}" d="M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}" />`;
+        });
+      });
+
+      // Линии супругов
+      list.forEach(p => {
+        if (p.spouse && p.id < p.spouse && pos[p.spouse]) {
+          const a = pos[p.id];
+          const b = pos[p.spouse];
+          svg += `<line class="tree-spouse-link" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" />`;
+        }
+      });
+
+      // Узлы людей
+      list.forEach(p => {
+        const q = pos[p.id];
+        const nodeCls = p.living ? 'tree-node live-node' : 'tree-node';
+        svg += `
+          <g class="${nodeCls}" data-tree-id="${p.id}" tabindex="0" role="button" transform="translate(${q.x},${q.y})">
+            <circle class="node-halo" r="20" />
+            <circle class="node-dot" r="5.5" />
+            <text class="node-name" y="36" text-anchor="middle">${p.shortName}</text>
+            <text class="node-years" y="52" text-anchor="middle">${p.dates}</text>
+          </g>
+        `;
+      });
+
+      svg += `</svg>`;
+      box.innerHTML = svg;
+
+      box.querySelectorAll('[data-tree-id]').forEach(el => {
+        const id = el.getAttribute('data-tree-id');
+        el.addEventListener('click', () => openTreePersonModal(id));
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openTreePersonModal(id);
+          }
+        });
+      });
+    }
+
+    function renderStories() {
+      const container = document.getElementById('spektor-stories-view');
+      if (!container) return;
+      container.innerHTML = FAMILY_STORIES.map(st => `
+        <article class="rounded-2xl border border-amber-500/20 bg-white/[0.02] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs text-amber-300/80 mb-3">
+              <span class="font-mono tracking-widest">ХРОНИКА ${st.num}</span>
+              <span>${st.place}</span>
+            </div>
+            <h3 class="font-serif-cosmic text-2xl text-amber-100 mb-2">${st.title}</h3>
+            <p class="text-sm text-white/75 leading-relaxed">${st.text}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function switchSpektorTab(tab) {
+      const treeView = document.getElementById('spektor-tree-view');
+      const storiesView = document.getElementById('spektor-stories-view');
+      const btnTree = document.getElementById('tab-tree-btn');
+      const btnStories = document.getElementById('tab-stories-btn');
+
+      if (tab === 'tree') {
+        treeView.classList.remove('hidden');
+        storiesView.classList.add('hidden');
+        btnTree.className = 'px-4 py-2 rounded-full text-xs uppercase tracking-wider border border-amber-400/50 bg-amber-500/15 text-amber-200 transition';
+        btnStories.className = 'px-4 py-2 rounded-full text-xs uppercase tracking-wider border border-white/15 text-white/65 hover:text-white transition';
+      } else {
+        treeView.classList.add('hidden');
+        storiesView.classList.remove('hidden');
+        btnStories.className = 'px-4 py-2 rounded-full text-xs uppercase tracking-wider border border-amber-400/50 bg-amber-500/15 text-amber-200 transition';
+        btnTree.className = 'px-4 py-2 rounded-full text-xs uppercase tracking-wider border border-white/15 text-white/65 hover:text-white transition';
+      }
+    }
+
+    function openTreePersonModal(id) {
+      const person = findTreePerson(id);
+      if (!person || (person.living && !livingUnlocked)) return;
+
+      const modal = document.getElementById('person-modal');
+      const content = document.getElementById('person-modal-content');
+      const isDeparted = !person.living;
+      const hebBirth = person.exactBirth ? formatHebrewDate(person.exactBirth) : '';
+      const hebDeath = person.exactDeath ? formatHebrewDate(person.exactDeath) : '';
+
+      const relParents = (person.parents || [])
+        .map(pid => findTreePerson(pid))
+        .filter(p => p && (!p.living || livingUnlocked));
+      const relSpouse = person.spouse ? findTreePerson(person.spouse) : null;
+      const showSpouse = relSpouse && (!relSpouse.living || livingUnlocked);
+      const relKids = visibleTreePeople().filter(c => (c.parents || []).includes(id));
+
+      const renderChips = arr => `
+        <div class="flex flex-wrap gap-2 mt-1.5">
+          ${arr.map(item => `
+            <button type="button" onclick="openTreePersonModal('${item.id}')"
+              class="px-3 py-1 rounded-full border border-white/15 hover:border-amber-400/60 bg-white/[0.03] text-xs text-white/85 hover:text-amber-200 transition">
+              ${item.shortName} · ${item.dates}
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      content.innerHTML = `
+        <div class="flex items-center gap-2.5 text-xs uppercase tracking-widest ${isDeparted ? 'text-amber-300' : 'text-white/80'}">
+          <span class="w-2.5 h-2.5 rounded-full ${isDeparted ? 'star-node-amber' : 'star-node-white'}"></span>
+          <span>${person.role}</span>
+        </div>
+        <h3 class="mt-2 font-serif-cosmic text-2xl sm:text-3xl ${isDeparted ? 'text-amber-100' : 'text-white'}">
+          ${person.name}
+        </h3>
+        <p class="mt-1 text-sm ${isDeparted ? 'text-amber-300/90' : 'text-white/70'}">${person.dates}</p>
+        ${(hebBirth || hebDeath) ? `
+          <p class="mt-1 text-xs text-white/50">
+            Еврейский календарь: ${[hebBirth, hebDeath].filter(Boolean).join(' — ')}
+          </p>` : ''}
+        <p class="mt-1 text-xs text-white/50">Локация: ${person.location}</p>
+
+        <div class="mt-5 pt-4 border-t border-white/10 space-y-3 text-sm text-white/80 leading-relaxed">
+          <p>${person.summary}</p>
+          <p class="text-white/70">${person.story}</p>
+        </div>
+
+        ${relParents.length ? `
+          <div class="mt-5 pt-3 border-t border-white/10">
+            <span class="text-[11px] uppercase tracking-widest text-white/45">Родители</span>
+            ${renderChips(relParents)}
+          </div>` : ''}
+
+        ${showSpouse ? `
+          <div class="mt-4">
+            <span class="text-[11px] uppercase tracking-widest text-white/45">Супруг(а)</span>
+            ${renderChips([relSpouse])}
+          </div>` : ''}
+
+        ${relKids.length ? `
+          <div class="mt-4">
+            <span class="text-[11px] uppercase tracking-widest text-white/45">Дети</span>
+            ${renderChips(relKids)}
+          </div>` : ''}
+
+        ${person.memorialUrl ? `
+          <div class="mt-6 pt-4 border-t border-white/10">
+            <a href="${person.memorialUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs transition">
+              ${person.memorialLabel} ↗
+            </a>
+          </div>` : ''}
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePersonModal() {
+      const modal = document.getElementById('person-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ===========================================================
+    // 5. ЗАЩИТА ЖИВЫХ ВЕТВЕЙ ПАРОЛЕМ 19690906
+    // ===========================================================
+    function toggleLivingModal() {
+      if (livingUnlocked) {
+        livingUnlocked = false;
+        document.getElementById('lock-icon').textContent = '🔒';
+        document.getElementById('lock-btn-text').textContent = t('unlockLiving');
+        buildGenealogyTree();
+        showToast('Живые ветви скрыты');
+        return;
+      }
+      const modal = document.getElementById('password-modal');
+      document.getElementById('password-error').classList.add('hidden');
+      document.getElementById('living-password-input').value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('living-password-input').focus(), 100);
+    }
+
+    function closePasswordModal() {
+      const modal = document.getElementById('password-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('password-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('living-password-input').value.trim();
+      if (val === '19690906') {
+        livingUnlocked = true;
+        closePasswordModal();
+        document.getElementById('lock-icon').textContent = '🔓';
+        document.getElementById('lock-btn-text').textContent = t('lockLiving');
+        buildGenealogyTree();
+        showToast('Доступ к живым ветвям открыт');
+      } else {
+        document.getElementById('password-error').classList.remove('hidden');
+      }
+    });
+
+    // ===========================================================
+    // 6. КОЛОНКА РАССЛЕДОВАНИЯ И ЗАЦЕПОК (LOCALSTORAGE)
+    // ===========================================================
+    const DEFAULT_CLUES = [
+      {
+        id: 'clue-1',
+        title: 'Боровка (Винницкая обл.)',
+        status: 'search',
+        desc: 'Проверка семей с фамилиями Спектор, Барштейн, Вольф, Палатник — возможные боковые родственные ветви с Лучинцем.'
+      },
+      {
+        id: 'clue-2',
+        title: 'Памятник Когана (еврейское кладбище, Лучинец)',
+        status: 'archive',
+        desc: 'Уточнение родственной связи с захоронением рядом с семейным участком Минци Барштейн и Клары Боднар.'
+      },
+      {
+        id: 'clue-3',
+        title: 'Разночтения дат и имён по метрикам ДАВіО',
+        status: 'archive',
+        desc: 'Сверка Клары Спектор и Малки Спектор по метрическим книгам Госархива Винницкой области.'
+      },
+      {
+        id: 'clue-4',
+        title: 'Московская и Могилёв-Подольская ветви',
+        status: 'search',
+        desc: 'Поиск потомков Айзика (Аркадия) Спектора (Москва, ул. 3-я Прядильная, д. 3) и Владимира Ойвидовича Спектора.'
+      },
+      {
+        id: 'clue-5',
+        title: 'Шаргородская ветвь Фрейды (Фриды) Спектор',
+        status: 'confirmed',
+        desc: 'Подтверждено проживание в г. Шаргород Винницкой области; уточняется линия сына Владимира.'
+      }
+    ];
+
+    let clues = JSON.parse(localStorage.getItem('cosmos_rod_clues') || 'null') || DEFAULT_CLUES;
+    let activeClueFilter = 'all';
+
+    function saveClues() {
+      localStorage.setItem('cosmos_rod_clues', JSON.stringify(clues));
+    }
+
+    function filterClues(status) {
+      activeClueFilter = status;
+      document.querySelectorAll('.clue-filter-btn').forEach(btn => {
+        const active = btn.dataset.clueFilter === status;
+        btn.className = active
+          ? 'clue-filter-btn px-3.5 py-1.5 rounded-full border border-cyan-400/50 bg-cyan-500/15 text-cyan-200 transition'
+          : 'clue-filter-btn px-3.5 py-1.5 rounded-full border border-white/15 text-white/65 hover:text-white transition';
+      });
+      renderClues();
+    }
+
+    function cycleClueStatus(id) {
+      const order = ['search', 'archive', 'confirmed'];
+      clues = clues.map(c => {
+        if (c.id !== id) return c;
+        const next = order[(order.indexOf(c.status) + 1) % order.length];
+        return { ...c, status: next };
+      });
+      saveClues();
+      renderClues();
+    }
+
+    function renderClues() {
+      const list = document.getElementById('clues-list');
+      if (!list) return;
+      const filtered = activeClueFilter === 'all' ? clues : clues.filter(c => c.status === activeClueFilter);
+
+      const badgeMap = {
+        search: { label: 'В поиске', cls: 'border-cyan-400/40 text-cyan-200 bg-cyan-500/10' },
+        archive: { label: 'Проверка архива', cls: 'border-amber-400/40 text-amber-200 bg-amber-500/10' },
+        confirmed: { label: 'Подтверждено', cls: 'border-emerald-400/40 text-emerald-200 bg-emerald-500/10' }
+      };
+
+      list.innerHTML = filtered.map(c => {
+        const b = badgeMap[c.status] || badgeMap.search;
+        return `
+          <div class="rounded-2xl border border-white/12 bg-white/[0.02] p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-medium text-white">${c.title}</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-white/70 leading-relaxed">${c.desc}</p>
+            </div>
+            <button type="button" onclick="cycleClueStatus('${c.id}')" title="Нажмите, чтобы сменить статус"
+              class="shrink-0 self-start px-3 py-1 rounded-full border text-[11px] uppercase tracking-wider ${b.cls} transition">
+              ${b.label}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('add-clue-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('clue-title-input').value.trim();
+      const status = document.getElementById('clue-status-input').value;
+      const desc = document.getElementById('clue-desc-input').value.trim();
+      if (!title || !desc) return;
+
+      clues.unshift({ id: 'clue-' + Date.now(), title, status, desc });
+      saveClues();
+      renderClues();
+      e.target.reset();
+      showToast('Зацепка добавлена в колонку расследования');
+    });
+
+    // ===========================================================
+    // 7. СВОРАЧИВАЕМЫЕ КОММЕНТАРИИ + УДАЛЕНИЕ (LOCALSTORAGE)
+    // ===========================================================
+    const DEFAULT_COMMENTS = [
+      {
+        id: 'c-1',
+        author: 'Андрей Викович',
+        target: 'Клара и Минця Спектор',
+        text: 'Обе сестры похоронены рядом на еврейском кладбище в с. Лучинец.'
+      },
+      {
+        id: 'c-2',
+        author: 'Архивная заметка',
+        target: 'Семья Барштейн',
+        text: 'В интервью 1997–1998 гг. Михаил и Владимир подтвердили связь между Лучинцем и Шаргородом.'
+      }
+    ];
+
+    let comments = JSON.parse(localStorage.getItem('cosmos_rod_comments') || 'null') || DEFAULT_COMMENTS;
+    let commentsExpanded = false;
+
+    function saveComments() {
+      localStorage.setItem('cosmos_rod_comments', JSON.stringify(comments));
+    }
+
+    function updateCommentsLabel() {
+      const label = document.getElementById('comments-toggle-label');
+      if (!label) return;
+      label.textContent = commentsExpanded
+        ? `Комментарии и заметки (${comments.length}) — Свернуть`
+        : `Комментарии и заметки (${comments.length}) — Развернуть`;
+    }
+
+    function toggleCommentsDrawer() {
+      commentsExpanded = !commentsExpanded;
+      const drawer = document.getElementById('comments-drawer');
+      if (commentsExpanded) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+      updateCommentsLabel();
+    }
+
+    function deleteComment(id) {
+      comments = comments.filter(c => c.id !== id);
+      saveComments();
+      renderComments();
+      updateCommentsLabel();
+      showToast('Комментарий удалён');
+    }
+
+    function renderComments() {
+      const list = document.getElementById('comments-list');
+      if (!list) return;
+      updateCommentsLabel();
+
+      if (comments.length === 0) {
+        list.innerHTML = `<p class="text-xs text-white/45 py-2">Пока нет заметок. Добавьте первую выше.</p>`;
+        return;
+      }
+
+      list.innerHTML = comments.map(c => `
+        <div class="rounded-xl border border-white/10 bg-black/35 px-4 py-3 flex items-start justify-between gap-3">
+          <div class="text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-medium text-amber-200">${c.author}</span>
+              ${c.target ? `<span class="text-[11px] px-2 py-0.5 rounded-full border border-white/15 text-white/60">${c.target}</span>` : ''}
+            </div>
+            <p class="mt-1 text-white/80">${c.text}</p>
+          </div>
+          <button type="button" onclick="deleteComment('${c.id}')" title="Удалить комментарий"
+            class="shrink-0 w-7 h-7 rounded-full border border-white/10 hover:border-red-400/50 text-white/45 hover:text-red-300 flex items-center justify-center transition">
+            ×
+          </button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('comment-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const author = document.getElementById('comment-author').value.trim();
+      const target = document.getElementById('comment-target').value.trim();
+      const text = document.getElementById('comment-text').value.trim();
+      if (!author || !text) return;
+
+      comments.unshift({ id: 'c-' + Date.now(), author, target, text });
+      saveComments();
+      renderComments();
+      e.target.reset();
+      showToast('Заметка сохранена');
+    });
+
+    // ===========================================================
+    // 8. ФОТОТЕКА ПОКОЛЕНИЙ (ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР)
+    // ===========================================================
+    const PHOTO_SLOTS = [
+      { id: 'p1', title: 'Лучинец', sub: 'Еврейское кладбище · Спектор' },
+      { id: 'p2', title: 'Громовка · 1940', sub: 'Учителя Клара и Иван' },
+      { id: 'p3', title: 'Кирьят-Ям · 1998', sub: 'Ветвь Барштейн' },
+      { id: 'p4', title: 'Яворов · 2003', sub: 'Линия Викович' }
+    ];
+
+    function renderPhotoSlots() {
+      const container = document.getElementById('photo-slots');
+      if (!container) return;
+      container.innerHTML = PHOTO_SLOTS.map(slot => `
+        <label class="group relative aspect-[3/4] rounded-2xl border border-white/15 hover:border-amber-400/50 bg-white/[0.02] overflow-hidden cursor-pointer flex flex-col justify-between p-3 transition">
+          <img id="img-${slot.id}" alt="${slot.title}" class="hidden absolute inset-0 w-full h-full object-cover opacity-85 group-hover:opacity-100 transition" />
+          <div class="relative z-10 flex justify-end">
+            <span class="w-6 h-6 rounded-full border border-white/20 bg-black/50 text-[11px] text-white/75 flex items-center justify-center">+</span>
+          </div>
+          <div class="relative z-10 bg-gradient-to-t from-black/85 via-black/40 to-transparent -m-3 p-3 pt-8">
+            <p class="text-xs font-medium text-white">${slot.title}</p>
+            <p class="text-[10px] text-white/55">${slot.sub}</p>
+          </div>
+          <input type="file" accept="image/*" class="hidden" onchange="previewSlotPhoto(event, '${slot.id}')" />
+        </label>
+      `).join('');
+    }
+
+    function previewSlotPhoto(event, slotId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById('img-' + slotId);
+        if (img) {
+          img.src = e.target.result;
+          img.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ===========================================================
+    // 9. НАВИГАЦИЯ И ДВУСТОРОННЯЯ ПРИВЯЗКА ВИДЕО <-> АРХИВ ШОА
+    // ===========================================================
+    function openSpektorBranch() {
+      const el = document.getElementById('tree-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function jumpToArchive(archiveId) {
+      const el = document.getElementById(archiveId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('highlight-flash');
+      void el.offsetWidth;
+      el.classList.add('highlight-flash');
+    }
+
+    function jumpToVideo(videoId) {
+      const el = document.getElementById(videoId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('highlight-flash');
+      void el.offsetWidth;
+      el.classList.add('highlight-flash');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2800);
+    }
+
+    // ===========================================================
+    // 10. WEB AUDIO API: КОСМИЧЕСКИЙ ЗВУК ПРИ НАЖАТИИ НА ДЕВУ
+    // ===========================================================
+    function playCosmicVirgoChord() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const freqs = [146.83, 220.0, 329.63, 369.99, 440.0];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.004, now + 4.5);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045 / (idx * 0.4 + 1), now + 0.8 + idx * 0.15);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.2);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + 5.4);
+        });
+      } catch (e) {}
+    }
+
+    // ===========================================================
+    // 11. ВСТУПИТЕЛЬНАЯ CANVAS-АНИМАЦИЯ: ПОЛЁТ -> ГАЛАКТИКА -> ДЕВА
+    // ===========================================================
+    const introOverlay = document.getElementById('intro-overlay');
+    const introCanvas = document.getElementById('intro-canvas');
+    const introCtx = introCanvas.getContext('2d');
+    const virgoPrompt = document.getElementById('virgo-prompt');
+    const manifestoBox = document.getElementById('manifesto-box');
+
+    let introAnimId = null;
+    let introStartTime = 0;
+    let introStage = 'flight';
+    let introStars = [];
+    let virgoStarsScreen = [];
+
+    const VIRGO_POINTS = [
+      { x: -0.36, y: -0.10, r: 2.5, name: 'Zavijava' },
+      { x: -0.18, y: -0.16, r: 3.0, name: 'Porrima' },
+      { x: -0.10, y: -0.34, r: 2.3, name: 'Vindemiatrix' },
+      { x: 0.00,  y: 0.02,  r: 5.5, name: 'Spica', main: true },
+      { x: 0.20,  y: -0.08, r: 2.8, name: 'Heze' },
+      { x: 0.38,  y: -0.22, r: 2.4, name: 'Tau' },
+      { x: -0.06, y: 0.22,  r: 2.6, name: 'Syrma' },
+      { x: 0.14,  y: 0.32,  r: 3.2, name: 'Khambalia' },
+      { x: 0.30,  y: 0.18,  r: 2.3, name: 'Mu' }
+    ];
+
+    const VIRGO_LINKS = [
+      [0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [3, 6], [6, 7], [7, 8]
+    ];
+
+    function resizeIntroCanvas() {
+      introCanvas.width = window.innerWidth;
+      introCanvas.height = window.innerHeight;
+    }
+
+    function initIntroStars() {
+      introStars = Array.from({ length: 240 }, () => ({
+        x: (Math.random() - 0.5) * 2,
+        y: (Math.random() - 0.5) * 2,
+        z: Math.random(),
+        size: Math.random() * 1.8 + 0.4,
+        amber: Math.random() > 0.78
+      }));
+    }
+
+    function renderIntroFrame(ts) {
+      if (!introStartTime) introStartTime = ts;
+      const elapsed = (ts - introStartTime) / 1000;
+      const w = introCanvas.width;
+      const h = introCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      introCtx.fillStyle = '#030308';
+      introCtx.fillRect(0, 0, w, h);
+
+      const flightDuration = 3.6;
+      const progress = Math.min(elapsed / flightDuration, 1);
+      const speed = progress < 1 ? (0.012 + Math.sin(progress * Math.PI) * 0.032) : 0.0012;
+
+      introStars.forEach(s => {
+        s.z -= speed;
+        if (s.z <= 0.01) {
+          s.z = 1;
+          s.x = (Math.random() - 0.5) * 2;
+          s.y = (Math.random() - 0.5) * 2;
+        }
+        const sx = cx + (s.x / s.z) * (w * 0.42);
+        const sy = cy + (s.y / s.z) * (h * 0.42);
+        const radius = Math.max(0.4, (1 - s.z) * s.size * 1.8);
+        const alpha = Math.min(1, (1 - s.z) * 1.1);
+
+        introCtx.beginPath();
+        introCtx.fillStyle = s.amber
+          ? `rgba(255, 175, 110, ${alpha})`
+          : `rgba(255, 255, 255, ${alpha})`;
+        introCtx.arc(sx, sy, radius, 0, Math.PI * 2);
+        introCtx.fill();
+      });
+
+      if (progress < 0.92) {
+        const galScale = 0.25 + Math.pow(progress, 2.2) * 3.8;
+        const galAlpha = progress < 0.65 ? progress * 1.1 : Math.max(0, (0.92 - progress) * 3.2);
+        introCtx.save();
+        introCtx.translate(cx, cy);
+        introCtx.rotate(elapsed * 0.55);
+
+        const grad = introCtx.createRadialGradient(0, 0, 2, 0, 0, 140 * galScale);
+        grad.addColorStop(0, `rgba(255, 215, 165, ${galAlpha * 0.85})`);
+        grad.addColorStop(0.35, `rgba(255, 140, 59, ${galAlpha * 0.35})`);
+        grad.addColorStop(0.7, `rgba(90, 130, 220, ${galAlpha * 0.14})`);
+        grad.addColorStop(1, 'rgba(3, 3, 8, 0)');
+        introCtx.fillStyle = grad;
+        introCtx.beginPath();
+        introCtx.arc(0, 0, 140 * galScale, 0, Math.PI * 2);
+        introCtx.fill();
+
+        for (let arm = 0; arm < 2; arm++) {
+          introCtx.beginPath();
+          for (let a = 0; a < 4.5; a += 0.15) {
+            const r = a * 26 * galScale;
+            const ang = a + arm * Math.PI;
+            const px = Math.cos(ang) * r;
+            const py = Math.sin(ang) * r * 0.62;
+            if (a === 0) introCtx.moveTo(px, py);
+            else introCtx.lineTo(px, py);
+          }
+          introCtx.strokeStyle = `rgba(255, 195, 140, ${galAlpha * 0.35})`;
+          introCtx.lineWidth = 2;
+          introCtx.stroke();
+        }
+        introCtx.restore();
+      }
+
+      const virgoFade = Math.max(0, Math.min(1, (elapsed - 2.6) / 1.2));
+      if (virgoFade > 0) {
+        if (introStage === 'flight' && virgoFade >= 0.95) {
+          introStage = 'virgoReady';
+          virgoPrompt.classList.remove('opacity-0');
+        }
+
+        const scale = Math.min(w, h) * 0.42;
+        const offsetY = cy - h * 0.06;
+        virgoStarsScreen = VIRGO_POINTS.map(pt => ({
+          x: cx + pt.x * scale,
+          y: offsetY + pt.y * scale,
+          r: pt.r,
+          main: pt.main
+        }));
+
+        introCtx.strokeStyle = `rgba(255, 255, 255, ${virgoFade * 0.48})`;
+        introCtx.lineWidth = 1.2;
+        VIRGO_LINKS.forEach(([i, j]) => {
+          introCtx.beginPath();
+          introCtx.moveTo(virgoStarsScreen[i].x, virgoStarsScreen[i].y);
+          introCtx.lineTo(virgoStarsScreen[j].x, virgoStarsScreen[j].y);
+          introCtx.stroke();
+        });
+
+        const pulse = 1 + Math.sin(ts * 0.004) * 0.18;
+        virgoStarsScreen.forEach(st => {
+          const glowR = st.main ? 28 * pulse : 12;
+          const g = introCtx.createRadialGradient(st.x, st.y, 0, st.x, st.y, glowR);
+          g.addColorStop(0, `rgba(255, 255, 255, ${virgoFade})`);
+          g.addColorStop(0.45, st.main ? `rgba(255, 165, 90, ${virgoFade * 0.55})` : `rgba(200, 220, 255, ${virgoFade * 0.25})`);
+          g.addColorStop(1, 'rgba(3, 3, 8, 0)');
+          introCtx.fillStyle = g;
+          introCtx.beginPath();
+          introCtx.arc(st.x, st.y, glowR, 0, Math.PI * 2);
+          introCtx.fill();
+
+          introCtx.fillStyle = `rgba(255, 255, 255, ${virgoFade})`;
+          introCtx.beginPath();
+          introCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          introCtx.fill();
+
+          if (st.main) {
+            introCtx.strokeStyle = `rgba(255, 180, 110, ${virgoFade * 0.6})`;
+            introCtx.lineWidth = 1;
+            introCtx.beginPath();
+            introCtx.arc(st.x, st.y, 14 * pulse, 0, Math.PI * 2);
+            introCtx.stroke();
+          }
+        });
+      }
+
+      introAnimId = requestAnimationFrame(renderIntroFrame);
+    }
+
+    function triggerVirgoManifesto() {
+      if (introStage === 'manifesto') return;
+      introStage = 'manifesto';
+      playCosmicVirgoChord();
+
+      virgoPrompt.classList.add('opacity-0');
+      setTimeout(() => {
+        virgoPrompt.classList.add('hidden');
+        manifestoBox.classList.remove('hidden');
+        manifestoBox.classList.add('flex');
+
+        const lines = manifestoBox.querySelectorAll('.manifesto-line');
+        lines.forEach((line, idx) => {
+          setTimeout(() => line.classList.add('visible'), idx * 850 + 150);
+        });
+      }, 450);
+    }
+
+    function finishIntro() {
+      introOverlay.classList.add('hidden-intro');
+      if (introAnimId) cancelAnimationFrame(introAnimId);
+    }
+
+    function replayIntro() {
+      introStage = 'flight';
+      introStartTime = 0;
+      virgoPrompt.classList.remove('hidden');
+      virgoPrompt.classList.add('opacity-0');
+      manifestoBox.classList.add('hidden');
+      manifestoBox.classList.remove('flex');
+      manifestoBox.querySelectorAll('.manifesto-line').forEach(l => l.classList.remove('visible'));
+      introOverlay.classList.remove('hidden-intro');
+      introAnimId = requestAnimationFrame(renderIntroFrame);
+    }
+
+    introCanvas.addEventListener('click', () => {
+      if (introStage === 'flight') {
+        introStartTime = performance.now() - 3600;
+      } else if (introStage === 'virgoReady') {
+        triggerVirgoManifesto();
+      }
+    });
+
+    document.getElementById('skip-intro-btn').addEventListener('click', finishIntro);
+    document.getElementById('enter-cosmos-btn').addEventListener('click', finishIntro);
+
+    // ===========================================================
+    // 12. ДИНАМИЧЕСКИЙ ФОН КОСМОСА ПРИ ПЕРЕЛИСТЫВАНИИ (СКРОЛЛЕ)
+    // ===========================================================
+    const bgCanvas = document.getElementById('cosmos-bg');
+    const bgCtx = bgCanvas.getContext('2d');
+    const atmosphereLayer = document.getElementById('atmosphere-layer');
+
+    let bgStars = [];
+    let shootingStars = [];
+    let currentMood = 'hero';
+
+    const ATMOSPHERES = {
+      hero: 'radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.03) 0%, rgba(3, 3, 8, 0.96) 72%)',
+      spektor: 'radial-gradient(circle at 28% 35%, rgba(255, 132, 48, 0.13) 0%, rgba(36, 58, 108, 0.12) 48%, rgba(3, 3, 8, 0.96) 85%)',
+      testimonies: 'radial-gradient(circle at 72% 40%, rgba(72, 85, 145, 0.15) 0%, rgba(255, 165, 85, 0.07) 52%, rgba(3, 3, 8, 0.97) 85%)',
+      investigation: 'radial-gradient(circle at 35% 50%, rgba(22, 118, 148, 0.16) 0%, rgba(16, 42, 86, 0.14) 50%, rgba(3, 3, 8, 0.97) 85%)',
+      memory: 'radial-gradient(circle at 65% 55%, rgba(255, 140, 59, 0.14) 0%, rgba(92, 46, 28, 0.10) 45%, rgba(3, 3, 8, 0.97) 85%)'
+    };
+
+    function resizeBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    }
+
+    function initBgStars() {
+      bgStars = Array.from({ length: 180 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.5 + 0.3,
+        speed: Math.random() * 0.25 + 0.05,
+        phase: Math.random() * Math.PI * 2,
+        warm: Math.random() > 0.72
+      }));
+    }
+
+    function updateAtmosphereOnScroll() {
+      const sections = document.querySelectorAll('section[data-atmosphere]');
+      const viewportMid = window.innerHeight * 0.45;
+      let detected = 'hero';
+
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= viewportMid && rect.bottom >= viewportMid) {
+          detected = sec.getAttribute('data-atmosphere');
+        }
+      });
+
+      if (detected !== currentMood) {
+        currentMood = detected;
+        atmosphereLayer.style.background = ATMOSPHERES[detected] || ATMOSPHERES.hero;
+      }
+    }
+
+    function animateBgCosmos(ts) {
+      const w = bgCanvas.width;
+      const h = bgCanvas.height;
+      const scrollY = window.scrollY || 0;
+
+      bgCtx.clearRect(0, 0, w, h);
+
+      bgStars.forEach(st => {
+        const twinkle = 0.45 + 0.55 * Math.sin(ts * 0.002 + st.phase);
+        const py = (st.y - scrollY * st.speed) % h;
+        const drawY = py < 0 ? py + h : py;
+
+        bgCtx.beginPath();
+        if (st.warm && (currentMood === 'spektor' || currentMood === 'memory')) {
+          bgCtx.fillStyle = `rgba(255, 175, 110, ${twinkle * 0.85})`;
+        } else if (currentMood === 'investigation' && !st.warm) {
+          bgCtx.fillStyle = `rgba(175, 235, 255, ${twinkle * 0.8})`;
+        } else {
+          bgCtx.fillStyle = `rgba(255, 255, 255, ${twinkle * 0.75})`;
+        }
+        bgCtx.arc(st.x, drawY, st.r, 0, Math.PI * 2);
+        bgCtx.fill();
+      });
+
+      if (Math.random() < 0.006 && shootingStars.length < 2) {
+        shootingStars.push({
+          x: Math.random() * w * 0.8,
+          y: Math.random() * h * 0.4,
+          vx: 5 + Math.random() * 4,
+          vy: 2 + Math.random() * 2,
+          life: 1
+        });
+      }
+
+      shootingStars = shootingStars.filter(s => s.life > 0);
+      shootingStars.forEach(s => {
+        bgCtx.strokeStyle = `rgba(255, 220, 185, ${s.life * 0.65})`;
+        bgCtx.lineWidth = 1.2;
+        bgCtx.beginPath();
+        bgCtx.moveTo(s.x, s.y);
+        bgCtx.lineTo(s.x - s.vx * 8, s.y - s.vy * 8);
+        bgCtx.stroke();
+
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= 0.025;
+      });
+
+      requestAnimationFrame(animateBgCosmos);
+    }
+
+    // ===========================================================
+    // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+    // ===========================================================
+    window.addEventListener('resize', () => {
+      resizeIntroCanvas();
+      resizeBgCanvas();
+    });
+
+    window.addEventListener('scroll', updateAtmosphereOnScroll, { passive: true });
+
+    window.onload = function () {
+      resizeIntroCanvas();
+      initIntroStars();
+      introAnimId = requestAnimationFrame(renderIntroFrame);
+
+      resizeBgCanvas();
+      initBgStars();
+      requestAnimationFrame(animateBgCosmos);
+
+      updateHebrewDates();
+      buildGenealogyTree();
+      renderStories();
+      renderClues();
+      renderComments();
+      renderPhotoSlots();
+    };
+  </script>
 </body>
 </html>
